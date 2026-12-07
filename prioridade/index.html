@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>As 20 coisas da sua lista: qual vem primeiro? · Lucas Pastorelli</title>
+<meta name="description" content="A matriz para escolher uma prioridade por semana em 10 minutos: lista de até 20 itens, 3 perguntas que dão nota a cada um, a regra de uma prioridade por semana e o que fazer com o resto. Material gratuito.">
+<meta property="og:title" content="As 20 coisas da sua lista: qual vem primeiro?">
+<meta property="og:description" content="A matriz que escolhe a prioridade da semana em 10 minutos. Material gratuito de Lucas Pastorelli.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/estilo.css">
+<style>
+  .perguntas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .pergunta { background: #fff; border: 1px solid var(--linha); border-radius: var(--raio); padding: 20px; }
+  .pergunta .letra { font: 800 13px var(--titulo); letter-spacing: .1em; text-transform: uppercase; color: var(--azul); }
+  .pergunta h3 { margin: 6px 0 10px; font-size: 20px; }
+  .escala { display: flex; justify-content: space-between; font-size: 13px; color: var(--cinza); border-top: 1px solid var(--linha); padding-top: 10px; margin-top: 12px; }
+  .escala b { color: var(--tinta); }
+  .pergunta.invertida .letra { color: var(--vermelho); }
+  @media (max-width: 760px) { .perguntas { grid-template-columns: 1fr; } }
+
+  .conta { font-family: var(--titulo); font-weight: 700; font-size: 18px; text-align: center; padding: 16px; background: #fff; border: 1.5px dashed var(--azul); border-radius: 12px; margin-top: 14px; }
+  .conta span { color: var(--azul); }
+
+  /* Matriz */
+  .matriz { background: #fff; border: 1px solid var(--linha); border-radius: var(--raio); box-shadow: var(--sombra); overflow: hidden; }
+  .m-linha { display: grid; grid-template-columns: 34px minmax(180px, 1fr) 92px 92px 92px 62px 150px; gap: 8px; align-items: center; padding: 7px 14px; border-bottom: 1px solid var(--linha); }
+  .m-linha:last-child { border-bottom: 0; }
+  .m-cab { background: var(--tinta); color: #fff; font-size: 12px; font-weight: 700; line-height: 1.25; padding: 12px 14px; position: sticky; top: 0; z-index: 2; }
+  .m-cab small { display: block; font-weight: 500; color: #B6C2D6; font-size: 11px; }
+  .m-num { font: 800 14px var(--titulo); color: var(--cinza-2); text-align: center; }
+  .m-linha input[type="text"] { padding: 7px 9px; font-size: 15px; }
+  .m-linha select { padding: 7px 6px; font-size: 15px; text-align: center; }
+  .m-nota { font: 800 20px var(--titulo); text-align: center; color: var(--tinta); }
+  .m-destino { font-size: 12.5px; font-weight: 700; padding: 5px 9px; border-radius: 999px; text-align: center; white-space: nowrap; }
+  .m-linha.vazia .m-nota { color: #CBD5E1; }
+  .m-linha.topo1 { background: var(--azul-suave); box-shadow: inset 4px 0 0 var(--azul); }
+  .m-linha.topo1 .m-nota { color: var(--azul); }
+
+  .d-prioridade { background: var(--azul); color: #fff; }
+  .d-fila { background: #E7ECF6; color: var(--tinta); }
+  .d-delegar { background: #E3F3EA; color: #17643A; }
+  .d-agendar { background: #FFF3CC; color: #7A5B00; }
+  .d-cortar { background: #F1F3F6; color: var(--cinza-2); }
+
+  @media (max-width: 860px) {
+    .m-cab { display: none; }
+    .m-linha { grid-template-columns: 28px 1fr 1fr 1fr; grid-template-areas: "n item item item" ". a b c" ". nota dest dest"; padding: 12px; }
+    .m-num { grid-area: n; } .m-item { grid-area: item; }
+    .m-a { grid-area: a; } .m-b { grid-area: b; } .m-c { grid-area: c; }
+    .m-nota { grid-area: nota; text-align: left; } .m-destino { grid-area: dest; justify-self: start; }
+    .m-a, .m-b, .m-c { align-self: end; }
+    .m-linha .m-rot { display: block; font-size: 11px; font-weight: 700; color: var(--cinza); margin-bottom: 3px; }
+  }
+  .m-rot { display: none; }
+  .m-linha > * { min-width: 0; }
+  .m-a, .m-b, .m-c { display: block; }
+
+  /* Resultado */
+  .resultado { display: grid; grid-template-columns: 1.1fr 1fr; gap: 14px; margin-top: 16px; }
+  .vencedor { background: var(--azul); color: #fff; border-radius: var(--raio); padding: 24px; }
+  .vencedor .r { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #C9D6FF; }
+  .vencedor .t { font: 800 26px/1.2 var(--titulo); margin: 10px 0 8px; letter-spacing: -.02em; }
+  .vencedor .n { font-size: 14px; color: #DCE5FF; }
+  .vencedor.vazio .t { color: #C9D6FF; font-size: 20px; }
+  .grupos { background: #fff; border: 1px solid var(--linha); border-radius: var(--raio); padding: 18px 20px; }
+  .grupo { padding: 8px 0; border-bottom: 1px solid var(--linha); }
+  .grupo:last-child { border-bottom: 0; }
+  .grupo .g-cab { display: flex; justify-content: space-between; align-items: center; font-weight: 700; font-size: 14.5px; }
+  .grupo .g-itens { font-size: 13.5px; color: var(--cinza); margin-top: 2px; }
+  @media (max-width: 760px) { .resultado { grid-template-columns: 1fr; } }
+
+  /* Regra e destinos */
+  .regra { background: var(--tinta); color: #fff; border-radius: 18px; padding: 30px; }
+  .regra h2 { color: #fff; }
+  .regra p { color: #CBD5E1; margin: 12px 0 0; max-width: 62ch; }
+  .regra ol { margin: 18px 0 0; padding-left: 22px; color: #E2E8F0; }
+  .regra li { margin: 7px 0; }
+  .regra li strong { color: #fff; }
+  .destinos { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .destino { background: #fff; border: 1px solid var(--linha); border-radius: var(--raio); padding: 20px; }
+  .destino .m-destino { display: inline-block; margin-bottom: 10px; }
+  .destino p { margin: 0; color: var(--cinza); font-size: 15.5px; }
+  .destino p.quando { margin-top: 10px; font-size: 13.5px; color: var(--cinza-2); }
+  @media (max-width: 720px) { .destinos { grid-template-columns: 1fr; } }
+
+  @media print {
+    .m-cab { position: static; }
+    .m-linha { grid-template-columns: 26px 1fr 60px 60px 60px 40px 110px; padding: 3px 8px; font-size: 9pt; }
+    .m-linha input[type="text"], .m-linha select { padding: 2px 4px; font-size: 9pt; border-color: #E2E8F0; }
+    .m-linha.vazia { display: none; }
+    section { padding: 10px 0; break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topo no-print">
+  <div class="wrap">
+    <a class="assinatura" href="../">Lucas Pastorelli</a>
+    <span class="selo">Material gratuito</span>
+  </div>
+</header>
+
+<main>
+  <div class="wrap heroi">
+    <span class="rotulo">Matriz · prioridade da semana</span>
+    <h1>As 20 coisas da sua lista: qual vem <mark>primeiro</mark>?</h1>
+    <p class="sub">Em 10 minutos você dá nota a cada item da lista e sai com uma prioridade para a semana. Só uma.</p>
+    <div class="meta-linha no-print">
+      <span>10 minutos</span>
+      <span>Até 20 itens</span>
+      <span>Para o dono ou o gestor do time</span>
+    </div>
+  </div>
+
+  <section class="no-print">
+    <div class="wrap">
+      <div class="sec-titulo"><span class="sec-num">01</span><h2>Como usar</h2></div>
+      <div class="passos">
+        <div class="passo"><b>1</b><p><strong>Escreva a lista.</strong> Tudo o que está na sua cabeça e na do time, até 20 itens. Não filtre ainda.</p></div>
+        <div class="passo"><b>2</b><p><strong>Dê as notas.</strong> Cada item recebe uma nota de 1 a 5 em cada uma das 3 perguntas. A matriz faz a conta.</p></div>
+        <div class="passo"><b>3</b><p><strong>Comece pelo topo.</strong> O item de maior nota é a prioridade da semana. Leve para a reunião de segunda.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-titulo"><span class="sec-num">02</span><h2>As 3 perguntas que dão nota</h2></div>
+      <p class="intro">Responda pensando só nesta semana e no resultado do comercial. Na dúvida entre duas notas, fique com a menor.</p>
+      <div class="perguntas">
+        <div class="pergunta">
+          <div class="letra">Pergunta A · resultado</div>
+          <h3>Quanto isso muda o resultado?</h3>
+          <p class="mudo pequeno">Se isso for feito, quanto mexe em venda, em cliente ou no tempo do time?</p>
+          <div class="escala"><span><b>1</b> quase nada</span><span><b>5</b> muda muito</span></div>
+        </div>
+        <div class="pergunta">
+          <div class="letra">Pergunta B · urgência</div>
+          <h3>Quanto isso não pode esperar?</h3>
+          <p class="mudo pequeno">Se ficar para o mês que vem, o que se perde? Cliente, prazo, dinheiro?</p>
+          <div class="escala"><span><b>1</b> pode esperar</span><span><b>5</b> não pode</span></div>
+        </div>
+        <div class="pergunta invertida">
+          <div class="letra">Pergunta C · esforço</div>
+          <h3>Quanto esforço isso pede do time?</h3>
+          <p class="mudo pequeno">Horas, pessoas e dinheiro. Aqui é ao contrário: <strong>menos esforço conta mais</strong>.</p>
+          <div class="escala"><span><b>1</b> pouco esforço</span><span><b>5</b> muito esforço</span></div>
+        </div>
+      </div>
+      <div class="conta">Nota = <span>A</span> + <span>B</span> + (6 − <span>C</span>) &nbsp;·&nbsp; a nota vai de 3 a 15</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-titulo"><span class="sec-num">03</span><h2>A matriz</h2></div>
+      <p class="intro no-print">Preencha aqui mesmo: fica salvo neste navegador. Em empate, ganha o item que mais muda o resultado; depois, o que pede menos esforço.</p>
+
+      <div class="acoes no-print">
+        <button class="btn" data-acao="exemplo" type="button">Ver exemplo preenchido</button>
+        <button class="btn" data-acao="sair-exemplo" type="button" hidden>Voltar para a minha lista</button>
+        <button class="btn primario" data-acao="imprimir" type="button">Imprimir</button>
+        <button class="btn" data-acao="limpar" type="button">Limpar</button>
+        <span class="aviso-exemplo">Valores de exemplo</span>
+        <span class="salvo"></span>
+      </div>
+
+      <div class="matriz" id="matriz">
+        <div class="m-linha m-cab" aria-hidden="true">
+          <span>#</span>
+          <span>O que está na lista</span>
+          <span>A · Muda o resultado?<small>1 nada · 5 muito</small></span>
+          <span>B · Não pode esperar?<small>1 espera · 5 não</small></span>
+          <span>C · Esforço do time?<small>1 pouco · 5 muito</small></span>
+          <span>Nota</span>
+          <span>Destino</span>
+        </div>
+        <!-- linhas geradas abaixo -->
+      </div>
+
+      <div class="resultado" aria-live="polite">
+        <div class="vencedor vazio" id="vencedor">
+          <div class="r">Prioridade da semana</div>
+          <div class="t" id="v-titulo">Preencha a lista e as notas</div>
+          <div class="n" id="v-nota">O item de maior nota aparece aqui.</div>
+        </div>
+        <div class="grupos" id="grupos"></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="regra">
+        <div class="sec-titulo" style="margin-bottom:0"><span class="sec-num" style="color:#9FB4FF">04</span><h2>A regra: uma prioridade por semana</h2></div>
+        <p>A prioridade não é a única coisa que o time faz na semana. É a que vai na frente quando duas coisas brigam pelo mesmo tempo.</p>
+        <ol>
+          <li><strong>É uma só.</strong> Se você escolheu duas, ainda não escolheu.</li>
+          <li><strong>Cabe numa frase</strong> que qualquer pessoa do time repete sem ler.</li>
+          <li><strong>Tem um dono</strong>, que não precisa ser você.</li>
+          <li><strong>Não muda no meio da semana.</strong> Ideia nova entra na lista e concorre na próxima.</li>
+          <li><strong>Fecha na sexta:</strong> foi feita ou não, e por quê. Então se escolhe a próxima.</li>
+        </ol>
+        <p>Quem escolhe uma coisa por semana termina o mês com quatro coisas feitas. Quem escolhe dez costuma terminar com dez começadas.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-titulo"><span class="sec-num">05</span><h2>O que fazer com o que ficou de fora</h2></div>
+      <p class="intro">A matriz já sugere um destino para cada item, pela nota de cada pergunta. Você pode mudar, mas cada item precisa sair com um destino.</p>
+      <div class="destinos">
+        <div class="destino">
+          <span class="m-destino d-fila">Fila</span>
+          <p>Vai para a próxima semana e concorre de novo na segunda. Não é promessa de que será a próxima prioridade.</p>
+          <p class="quando">Quando: qualquer item que não se encaixe nos outros três destinos.</p>
+        </div>
+        <div class="destino">
+          <span class="m-destino d-delegar">Delegar</span>
+          <p>Pouco esforço: alguém do time resolve nesta semana, sem passar por você e sem tirar o foco da prioridade.</p>
+          <p class="quando">Quando: a pergunta C recebeu nota 1 ou 2.</p>
+        </div>
+        <div class="destino">
+          <span class="m-destino d-agendar">Agendar</span>
+          <p>Importante, mas pode esperar. Ganha uma data no calendário (o mês e quem puxa) para não sumir da vista.</p>
+          <p class="quando">Quando: pergunta A com nota 4 ou 5 e pergunta B com nota 1 ou 2.</p>
+        </div>
+        <div class="destino">
+          <span class="m-destino d-cortar">Para depois ou cortar</span>
+          <p>Muda pouco e pode esperar. Sai da lista desta semana. Se em um mês ninguém lembrar dele, risque de vez.</p>
+          <p class="quando">Quando: pergunta A e pergunta B com nota 1 ou 2.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="no-print">
+    <div class="wrap">
+      <div class="proximo">
+        <div>
+          <h2>O próximo passo</h2>
+          <p>Se quiser olhar a lista da sua empresa junto, é só pedir uma conversa de 20 minutos. Pode ser por mensagem no LinkedIn.</p>
+        </div>
+        <a class="btn" data-contato href="#">Pedir conversa →</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <div class="wrap">
+    <span class="assinatura">Lucas Pastorelli</span>
+    <span>Material gratuito · <span data-ano></span></span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  const N = 20;
+  const matriz = document.getElementById("matriz");
+  const opcoes = '<option value="">–</option>' + [1, 2, 3, 4, 5].map(n => `<option value="${n}">${n}</option>`).join("");
+  let html = "";
+  for (let i = 1; i <= N; i++) {
+    html += `<div class="m-linha vazia" data-linha="${i}">
+      <span class="m-num">${i}</span>
+      <input class="m-item" type="text" data-k="item_${i}" placeholder="${i === 1 ? "ex.: ligar para os orçamentos parados" : ""}" aria-label="Item ${i}">
+      <label class="m-a"><span class="m-rot">Muda o resultado?</span><select data-k="a_${i}" aria-label="Item ${i}: quanto muda o resultado">${opcoes}</select></label>
+      <label class="m-b"><span class="m-rot">Não pode esperar?</span><select data-k="b_${i}" aria-label="Item ${i}: quanto não pode esperar">${opcoes}</select></label>
+      <label class="m-c"><span class="m-rot">Esforço do time?</span><select data-k="c_${i}" aria-label="Item ${i}: quanto esforço pede">${opcoes}</select></label>
+      <span class="m-nota">–</span>
+      <span class="m-destino"></span>
+    </div>`;
+  }
+  matriz.insertAdjacentHTML("beforeend", html);
+
+  const DEST = {
+    prioridade: { rotulo: "Prioridade", classe: "d-prioridade" },
+    fila: { rotulo: "Fila", classe: "d-fila" },
+    delegar: { rotulo: "Delegar", classe: "d-delegar" },
+    agendar: { rotulo: "Agendar", classe: "d-agendar" },
+    cortar: { rotulo: "Para depois", classe: "d-cortar" }
+  };
+
+  function destino(a, b, c) {
+    if (a <= 2 && b <= 2) return "cortar";
+    if (a >= 4 && b <= 2) return "agendar";
+    if (c <= 2) return "delegar";
+    return "fila";
+  }
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch])); }
+
+  function calcular(d) {
+    const itens = [];
+    for (let i = 1; i <= N; i++) {
+      const linha = matriz.querySelector(`[data-linha="${i}"]`);
+      const nome = (d["item_" + i] || "").trim();
+      const a = +d["a_" + i] || 0, b = +d["b_" + i] || 0, c = +d["c_" + i] || 0;
+      const notaEl = linha.querySelector(".m-nota"), destEl = linha.querySelector(".m-destino");
+      linha.classList.remove("topo1");
+      destEl.className = "m-destino"; destEl.textContent = "";
+      linha.classList.toggle("vazia", !nome);
+      if (nome && a && b && c) {
+        const nota = a + b + (6 - c);
+        notaEl.textContent = nota;
+        itens.push({ i, nome, a, b, c, nota, linha, destEl, dest: destino(a, b, c) });
+      } else {
+        notaEl.textContent = "–";
+      }
+    }
+    itens.sort((x, y) => y.nota - x.nota || y.a - x.a || x.c - y.c || x.i - y.i);
+    if (itens.length) itens[0].dest = "prioridade";
+    itens.forEach((it, idx) => {
+      const D = DEST[it.dest];
+      it.destEl.textContent = D.rotulo;
+      it.destEl.classList.add(D.classe);
+      if (idx === 0) it.linha.classList.add("topo1");
+    });
+
+    const v = document.getElementById("vencedor");
+    if (itens.length) {
+      const top = itens[0];
+      v.classList.remove("vazio");
+      document.getElementById("v-titulo").textContent = top.nome;
+      const empate = itens.length > 1 && itens[1].nota === top.nota;
+      document.getElementById("v-nota").textContent = `Nota ${top.nota} de 15` + (empate ? " · empatou e ganhou no desempate (resultado, depois esforço)" : "") + ". Os outros esperam.";
+    } else {
+      v.classList.add("vazio");
+      document.getElementById("v-titulo").textContent = "Preencha a lista e as notas";
+      document.getElementById("v-nota").textContent = "O item de maior nota aparece aqui.";
+    }
+
+    const grupos = ["fila", "delegar", "agendar", "cortar"].map(k => {
+      const lista = itens.filter(it => it.dest === k);
+      const nomes = lista.length ? lista.map(it => esc(it.nome)).join(" · ") : "nenhum item";
+      return `<div class="grupo"><div class="g-cab"><span class="m-destino ${DEST[k].classe}">${DEST[k].rotulo}</span><span>${lista.length}</span></div><div class="g-itens">${nomes}</div></div>`;
+    }).join("");
+    document.getElementById("grupos").innerHTML = grupos;
+  }
+
+  window.MATERIAL = {
+    chave: "prioridade",
+    aoMudar: calcular,
+    exemplo: {
+      item_1: "Ligar para os orçamentos parados", a_1: "5", b_1: "5", c_1: "2",
+      item_2: "Responder os clientes que pediram proposta esta semana", a_2: "5", b_2: "4", c_2: "2",
+      item_3: "Definir a meta do próximo mês com o time", a_3: "4", b_3: "3", c_3: "3",
+      item_4: "Treinar o time na tabela de preços nova", a_4: "3", b_4: "4", c_4: "3",
+      item_5: "Atualizar a lista de contatos da planilha", a_5: "2", b_5: "3", c_5: "2",
+      item_6: "Montar a apresentação nova da empresa", a_6: "3", b_6: "2", c_6: "4",
+      item_7: "Contratar mais um vendedor", a_7: "4", b_7: "2", c_7: "5",
+      item_8: "Trocar o logotipo do site", a_8: "1", b_8: "1", c_8: "3"
+    }
+  };
+})();
+</script>
+<script src="../assets/base.js"></script>
+</body>
+</html>

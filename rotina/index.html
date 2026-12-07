@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A rotina da semana do time comercial em 1 página · Lucas Pastorelli</title>
+<meta name="description" content="A folha com o que o time comercial faz toda segunda, quarta e sexta, o que o gestor olha toda semana, o horário de cada reunião e o que cortar. Material gratuito.">
+<meta property="og:title" content="A rotina da semana do time comercial em 1 página">
+<meta property="og:description" content="Imprima, preencha os horários e coloque na parede do comercial. Material gratuito de Lucas Pastorelli.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/estilo.css">
+<style>
+  /* A folha */
+  .folha { background: #fff; border: 1px solid var(--linha); border-radius: var(--raio); box-shadow: var(--sombra); padding: 30px; }
+  .folha-cab { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; padding-bottom: 16px; border-bottom: 3px solid var(--tinta); }
+  .folha-cab h3 { font-size: 26px; font-weight: 800; }
+  .folha-cab h3 span { color: var(--azul); }
+  .folha-cab .campos-cab { display: grid; grid-template-columns: auto 190px; gap: 6px 10px; align-items: center; font-size: 13px; color: var(--cinza); }
+
+  .prioridade-semana { display: flex; align-items: center; gap: 14px; margin: 18px 0; padding: 14px 16px; background: var(--azul-suave); border: 1.5px solid var(--azul); border-radius: 12px; }
+  .prioridade-semana label { font: 800 13px var(--titulo); letter-spacing: .06em; text-transform: uppercase; color: var(--azul); white-space: nowrap; }
+  .prioridade-semana input { font-weight: 600; }
+
+  .dias { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .dia { border: 1px solid var(--linha); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
+  .dia-topo { background: var(--azul); color: #fff; padding: 12px 14px; }
+  .dia-topo .nome { font: 800 19px var(--titulo); letter-spacing: -.01em; }
+  .dia-topo .verbo { font-size: 13px; color: #C9D6FF; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; }
+  .dia.sexta .dia-topo { background: var(--tinta); }
+  .hora { display: grid; grid-template-columns: auto 1fr auto; gap: 8px; align-items: center; padding: 10px 14px; background: var(--fundo); border-bottom: 1px solid var(--linha); font-size: 13px; color: var(--cinza); }
+  .hora input { padding: 5px 7px; font-size: 14px; font-weight: 700; width: 100%; min-width: 0; }
+  .hora .dur { font-weight: 700; color: var(--tinta); white-space: nowrap; }
+  .dia ul { list-style: none; margin: 0; padding: 8px 14px 12px; }
+  .dia li { display: flex; gap: 9px; padding: 7px 0; font-size: 14.5px; line-height: 1.4; border-bottom: 1px dashed var(--linha); }
+  .dia li:last-child { border-bottom: 0; }
+
+  .caixa { width: 17px; height: 17px; flex: 0 0 17px; margin-top: 1px; accent-color: var(--azul); cursor: pointer; }
+
+  .baixo { display: grid; grid-template-columns: 1.15fr 1fr; gap: 12px; margin-top: 12px; }
+  .bloco { border: 1px solid var(--linha); border-radius: 12px; padding: 14px 16px; }
+  .bloco h4 { margin: 0 0 6px; font: 800 15px var(--titulo); letter-spacing: .02em; text-transform: uppercase; display: flex; align-items: center; gap: 8px; }
+  .bloco h4::before { content: ""; width: 14px; height: 4px; border-radius: 2px; background: var(--azul); }
+  .bloco.cortar h4::before { background: var(--vermelho); }
+  .bloco ul { list-style: none; margin: 0; padding: 0; }
+  .bloco li { display: flex; gap: 9px; padding: 6px 0; font-size: 14.5px; line-height: 1.4; border-bottom: 1px dashed var(--linha); }
+  .bloco li:last-child { border-bottom: 0; }
+  .bloco.cortar li::before { content: "✕"; color: var(--vermelho); font-weight: 800; flex: 0 0 17px; text-align: center; }
+  .quem { display: grid; grid-template-columns: auto 1fr auto 1fr; gap: 8px 10px; align-items: center; margin-top: 14px; font-size: 13px; color: var(--cinza); }
+  .folha-pe { display: flex; justify-content: space-between; margin-top: 14px; font-size: 12px; color: var(--cinza-2); }
+  .folha-pe .assinatura { font-size: 12px; color: var(--cinza-2); }
+
+  @media (max-width: 760px) {
+    .dias, .baixo { grid-template-columns: 1fr; }
+    .folha { padding: 20px; }
+    .folha-cab { flex-direction: column; align-items: flex-start; }
+    .quem { grid-template-columns: auto 1fr; }
+    .prioridade-semana { flex-direction: column; align-items: stretch; }
+  }
+
+  @media print {
+    section { padding: 0; }
+    .wrap { padding: 0; max-width: none; }
+    #folha { border: 0; padding: 0; box-shadow: none; break-inside: avoid; }
+    .prioridade-semana { margin: 10px 0; padding: 8px 12px; }
+    .dia-topo { padding: 8px 12px; }
+    .hora { padding: 6px 12px; }
+    .bloco { padding: 10px 12px; }
+    .folha-cab h3 { font-size: 20pt; }
+    .dias { grid-template-columns: repeat(3, 1fr) !important; }
+    .baixo { grid-template-columns: 1.15fr 1fr !important; }
+    .dia li, .bloco li { font-size: 9.5pt; padding: 4px 0; }
+    input[type="text"], input[type="time"] { border: 0; border-bottom: 1px solid #94A3B8; border-radius: 0; background: transparent; }
+    .hora input { border: 0; border-bottom: 1px solid #94A3B8; background: transparent; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topo no-print">
+  <div class="wrap">
+    <a class="assinatura" href="../">Lucas Pastorelli</a>
+    <span class="selo">Material gratuito</span>
+  </div>
+</header>
+
+<main class="no-print-wrap">
+  <div class="wrap heroi no-print">
+    <span class="rotulo">Checklist · 1 página</span>
+    <h1>A rotina da semana do time <mark>comercial</mark> em 1 página</h1>
+    <p class="sub">Em 10 minutos você define quando o time se reúne, o que cada um faz e o que você confere, numa folha para colar na parede.</p>
+    <div class="meta-linha">
+      <span>10 minutos para preencher</span>
+      <span>Funciona com papel e caneta</span>
+      <span>Para o dono ou o gestor do time</span>
+    </div>
+  </div>
+
+  <section class="no-print">
+    <div class="wrap">
+      <div class="sec-titulo"><span class="sec-num">01</span><h2>Como usar</h2></div>
+      <div class="passos">
+        <div class="passo"><b>1</b><p><strong>Preencha os horários</strong> das três reuniões e quem conduz cada uma. Escolha horários que o time consegue cumprir toda semana.</p></div>
+        <div class="passo"><b>2</b><p><strong>Imprima e cole na parede</strong> do comercial, ou fixe no grupo do time. A folha precisa estar à vista de todos.</p></div>
+        <div class="passo"><b>3</b><p><strong>Siga por 4 semanas</strong> antes de mudar qualquer coisa. Na primeira semana a rotina parece estranha; na quarta, ela já roda sozinha.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-titulo no-print"><span class="sec-num">02</span><h2>A folha</h2></div>
+      <p class="intro no-print">Os campos dá para preencher aqui mesmo: o que você escrever fica salvo neste navegador. Quer ver uma folha pronta antes? Clique em "Ver exemplo preenchido".</p>
+
+      <div class="acoes no-print">
+        <button class="btn" data-acao="exemplo" type="button">Ver exemplo preenchido</button>
+        <button class="btn" data-acao="sair-exemplo" type="button" hidden>Voltar para a minha folha</button>
+        <button class="btn primario" data-acao="imprimir" type="button">Imprimir a folha</button>
+        <button class="btn" data-acao="limpar" type="button">Limpar</button>
+        <span class="aviso-exemplo">Valores de exemplo</span>
+        <span class="salvo"></span>
+      </div>
+
+      <div class="folha" id="folha">
+        <div class="folha-cab">
+          <h3>Rotina da semana · <span>time comercial</span></h3>
+          <div class="campos-cab">
+            <label for="f-time">Time</label><input class="linha-campo" id="f-time" type="text" data-k="time" placeholder="nome do time">
+            <label for="f-gestor">Gestor</label><input class="linha-campo" id="f-gestor" type="text" data-k="gestor" placeholder="quem responde pela rotina">
+          </div>
+        </div>
+
+        <div class="prioridade-semana">
+          <label for="f-prio">Prioridade desta semana</label>
+          <input id="f-prio" type="text" data-k="prioridade" placeholder="uma só, escrita numa frase (definida na segunda)">
+        </div>
+
+        <div class="dias">
+          <div class="dia">
+            <div class="dia-topo"><div class="verbo">Definir</div><div class="nome">Segunda</div></div>
+            <div class="hora"><label for="h-seg">Reunião às</label><input id="h-seg" type="time" data-k="h_seg"><span class="dur">20 min</span></div>
+            <ul>
+              <li><input class="caixa" type="checkbox" data-k="c_seg1" aria-label="feito"><span>O que ficou da semana passada: termina, passa adiante ou sai da lista.</span></li>
+              <li><input class="caixa" type="checkbox" data-k="c_seg2" aria-label="feito"><span>Escolher <strong>a prioridade da semana</strong> (uma só) e escrever no topo da folha.</span></li>
+              <li><input class="caixa" type="checkbox" data-k="c_seg3" aria-label="feito"><span>Cada pessoa diz quais clientes vai procurar e quais retornos deve.</span></li>
+              <li><input class="caixa" type="checkbox" data-k="c_seg4" aria-label="feito"><span>Combinar quem faz o quê até quarta.</span></li>
+            </ul>
+          </div>
+
+          <div class="dia">
+            <div class="dia-topo"><div class="verbo">Conferir</div><div class="nome">Quarta</div></div>
+            <div class="hora"><label for="h-qua">Reunião às</label><input id="h-qua" type="time" data-k="h_qua"><span class="dur">15 min</span></div>
+            <ul>
+              <li><input class="caixa" type="checkbox" data-k="c_qua1" aria-label="feito"><span>A prioridade da semana está andando? Sim, não ou em parte.</span></li>
+              <li><input class="caixa" type="checkbox" data-k="c_qua2" aria-label="feito"><span>O que travou e quem destrava, com data.</span></li>
+              <li><input class="caixa" type="checkbox" data-k="c_qua3" aria-label="feito"><span>Retornos atrasados: algum cliente está esperando resposta?</span></li>
+              <li><input class="caixa" type="checkbox" data-k="c_qua4" aria-label="feito"><span>Ajustar o caminho. <strong>Não trocar a prioridade</strong> no meio da semana.</span></li>
+            </ul>
+          </div>
+
+          <div class="dia sexta">
+            <div class="dia-topo"><div class="verbo">Decidir</div><div class="nome">Sexta</div></div>
+            <div class="hora"><label for="h-sex">Reunião às</label><input id="h-sex" type="time" data-k="h_sex"><span class="dur">20 min</span></div>
+            <ul>
+              <li><input class="caixa" type="checkbox" data-k="c_sex1" aria-label="feito"><span>Olhar o número da semana (o quadro abaixo).</span></li>
+              <li><input class="caixa" type="checkbox" data-k="c_sex2" aria-label="feito"><span>A prioridade foi feita? Se não, por quê, numa frase.</span></li>
+              <li><input class="caixa" type="checkbox" data-k="c_sex3" aria-label="feito"><span>Decidir a candidata a prioridade da próxima semana.</span></li>
+              <li><input class="caixa" type="checkbox" data-k="c_sex4" aria-label="feito"><span>Cada um deixa anotados os retornos de segunda.</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="baixo">
+          <div class="bloco">
+            <h4>O que o gestor olha toda semana</h4>
+            <ul>
+              <li><input class="caixa" type="checkbox" data-k="g1" aria-label="olhado"><span>A prioridade da semana andou?</span></li>
+              <li><input class="caixa" type="checkbox" data-k="g2" aria-label="olhado"><span>Quantos clientes cada pessoa procurou.</span></li>
+              <li><input class="caixa" type="checkbox" data-k="g3" aria-label="olhado"><span>Quantas conversas ou reuniões com cliente foram marcadas.</span></li>
+              <li><input class="caixa" type="checkbox" data-k="g4" aria-label="olhado"><span>Propostas enviadas e quantas têm próximo passo com data.</span></li>
+              <li><input class="caixa" type="checkbox" data-k="g5" aria-label="olhado"><span>Retornos atrasados: cliente esperando resposta.</span></li>
+              <li><input class="caixa" type="checkbox" data-k="g6" aria-label="olhado"><span>Vendas fechadas no mês até agora, contra a meta.</span></li>
+            </ul>
+          </div>
+          <div class="bloco cortar">
+            <h4>O que cortar</h4>
+            <ul>
+              <li><span>Reunião que só lê em voz alta o número que já está na planilha.</span></li>
+              <li><span>Mais de uma prioridade por semana.</span></li>
+              <li><span>Relato longo de cada pessoa: cada uma fala em até 1 minuto.</span></li>
+              <li><span>Decisão tomada no grupo de mensagens. Decisão vai para a reunião.</span></li>
+              <li><span>Relatório que ninguém lê. Se ninguém sentiu falta em 2 semanas, acabou.</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="quem">
+          <label for="f-conduz">Quem conduz</label><input class="linha-campo" id="f-conduz" type="text" data-k="conduz" placeholder="nome">
+          <label for="f-onde">Onde</label><input class="linha-campo" id="f-onde" type="text" data-k="onde" placeholder="sala ou link da chamada">
+        </div>
+
+        <div class="folha-pe">
+          <span>Regra da folha: o que não estiver aqui não é reunião.</span>
+          <span class="assinatura">Lucas Pastorelli</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="no-print">
+    <div class="wrap">
+      <div class="sec-titulo"><span class="sec-num">03</span><h2>Quando a rotina não pega</h2></div>
+      <div class="cartao">
+        <table class="tabela">
+          <thead><tr><th>O que acontece</th><th>O que fazer</th></tr></thead>
+          <tbody>
+            <tr><td>A reunião de segunda vira uma hora de conversa.</td><td>Use o relógio. Em 20 minutos só cabem três coisas: o que ficou, a prioridade e quem faz o quê. O resto vai para conversa individual.</td></tr>
+            <tr><td>Na quarta, alguém quer trocar a prioridade.</td><td>Anote a ideia como candidata para sexta. Trocar no meio da semana ensina o time que a prioridade não vale.</td></tr>
+            <tr><td>O time chega na sexta sem o número.</td><td>Combine quem traz cada número e até que horas. Se faltar, a reunião começa pelo número que falta, sem bronca: preenche ali, junto.</td></tr>
+            <tr><td>Você falta e a reunião não acontece.</td><td>A folha tem um campo "Quem conduz". Escolha alguém do time para conduzir pelo menos uma das três reuniões desde a primeira semana.</td></tr>
+            <tr><td>Depois de duas semanas, todo mundo esquece.</td><td>Coloque as três reuniões como compromisso fixo no calendário de todos, com a folha anexada.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="no-print">
+    <div class="wrap">
+      <div class="proximo">
+        <div>
+          <h2>O próximo passo</h2>
+          <p>Se quiser olhar a rotina do seu time junto, é só pedir uma conversa de 20 minutos. Pode ser por mensagem no LinkedIn.</p>
+        </div>
+        <a class="btn" data-contato href="#">Pedir conversa →</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape no-print">
+  <div class="wrap">
+    <span class="assinatura">Lucas Pastorelli</span>
+    <span>Material gratuito · <span data-ano></span></span>
+  </div>
+</footer>
+
+<script>
+  window.MATERIAL = {
+    chave: "rotina",
+    exemplo: {
+      time: "Comercial", gestor: "Gestor comercial",
+      prioridade: "Ligar para todos os orçamentos parados há mais de 7 dias",
+      h_seg: "08:30", h_qua: "08:30", h_sex: "16:00",
+      c_seg1: true, c_seg2: true, c_seg3: true, c_seg4: true,
+      c_qua1: true, c_qua2: true,
+      g1: true, g2: true, g3: true,
+      conduz: "Gestor (quarta: vendedor mais antigo)", onde: "Sala de reunião ou chamada de vídeo"
+    }
+  };
+</script>
+<script src="../assets/base.js"></script>
+</body>
+</html>

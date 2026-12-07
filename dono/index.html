@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quanto da venda depende só de você? · Lucas Pastorelli</title>
+<meta name="description" content="Diagnóstico em 10 minutos: 8 sinais de que o time só anda com você em cima, a conta de quanto da venda passa por você, o que passar primeiro para o time e como saber que ele já anda sozinho. Material gratuito.">
+<meta property="og:title" content="Quanto da venda depende só de você?">
+<meta property="og:description" content="8 sinais e a conta, em 10 minutos. Material gratuito de Lucas Pastorelli.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/estilo.css">
+<style>
+  /* Sinais */
+  .sinais { display: grid; gap: 10px; }
+  .sinal { display: grid; grid-template-columns: 40px 1fr auto; gap: 14px; align-items: center; background: #fff; border: 1px solid var(--linha); border-radius: var(--raio); padding: 14px 16px; transition: border-color .15s, background .15s; }
+  .sinal .num { font: 800 17px var(--titulo); color: var(--azul); text-align: center; }
+  .sinal .txt { font-weight: 600; font-size: 16.5px; line-height: 1.4; }
+  .sinal.marcou-sim { border-color: var(--vermelho); background: #FFF7F8; }
+  .sinal.marcou-sim .num { color: var(--vermelho); }
+  .sinal.marcou-nao { border-color: #BFE3CD; }
+  .sn { display: inline-flex; border: 1px solid #CBD5E1; border-radius: 10px; overflow: hidden; }
+  .sn label { position: relative; cursor: pointer; }
+  .sn input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+  .sn span { display: block; padding: 8px 16px; font-weight: 700; font-size: 14.5px; color: var(--cinza); min-width: 58px; text-align: center; }
+  .sn label + label span { border-left: 1px solid #CBD5E1; }
+  .sn input:checked + span.s { background: var(--vermelho); color: #fff; }
+  .sn input:checked + span.n { background: var(--ok); color: #fff; }
+  .sn input:focus-visible + span { outline: 3px solid var(--azul-claro); outline-offset: -3px; }
+  @media (max-width: 640px) { .sinal { grid-template-columns: 30px 1fr; } .sn { grid-column: 2; justify-self: start; } }
+
+  .placar { display: flex; align-items: center; gap: 16px; margin-top: 16px; background: #fff; border: 1px solid var(--linha); border-radius: var(--raio); padding: 16px 20px; }
+  .placar .grande { font: 800 40px var(--titulo); color: var(--tinta); line-height: 1; }
+  .placar .grande small { font-size: 18px; color: var(--cinza-2); }
+  .barra { flex: 1; height: 10px; background: var(--fundo); border-radius: 999px; overflow: hidden; }
+  .barra i { display: block; height: 100%; width: 0; background: var(--vermelho); border-radius: 999px; transition: width .3s; }
+
+  /* Conta */
+  .conta-grade { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; align-items: stretch; }
+  .campo-conta { background: #fff; border: 1px solid var(--linha); border-radius: var(--raio); padding: 18px; }
+  .campo-conta label { display: block; font-weight: 700; font-size: 15px; margin-bottom: 4px; }
+  .campo-conta p { margin: 0 0 12px; font-size: 13.5px; color: var(--cinza); }
+  .campo-conta input { font: 800 26px var(--titulo); padding: 8px 12px; }
+  .pct { background: var(--tinta); color: #fff; border-radius: var(--raio); padding: 18px; display: flex; flex-direction: column; justify-content: center; }
+  .pct .r { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #94A3B8; }
+  .pct .v { font: 800 52px/1 var(--titulo); margin: 8px 0 6px; }
+  .pct .f { font-size: 14px; color: #CBD5E1; }
+  .erro-conta { color: var(--urgente); font-size: 14px; font-weight: 600; margin-top: 10px; display: none; }
+  @media (max-width: 760px) { .conta-grade { grid-template-columns: 1fr; } }
+
+  /* Leitura */
+  .leitura { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .faixa { border-radius: var(--raio); padding: 20px; border: 1px solid var(--linha); background: #fff; opacity: .55; transition: opacity .2s; }
+  .faixa.ativa { opacity: 1; border-width: 2px; }
+  .faixa h3 { font-size: 17px; margin-bottom: 6px; }
+  .faixa p { margin: 0; font-size: 15px; color: var(--cinza); }
+  .faixa .tag { display: inline-block; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; margin-bottom: 10px; }
+  .f-ok .tag { background: #E3F3EA; color: #17643A; } .f-ok.ativa { border-color: var(--ok); }
+  .f-at .tag { background: #FFF3CC; color: #7A5B00; } .f-at.ativa { border-color: var(--atencao); }
+  .f-ur .tag { background: #FBE4E6; color: #9F1D2B; } .f-ur.ativa { border-color: var(--urgente); }
+  .leitura-col h3.col { font-size: 14px; letter-spacing: .1em; text-transform: uppercase; color: var(--cinza); margin: 0 0 10px; }
+  .leitura-col .faixa + .faixa { margin-top: 10px; }
+  @media (max-width: 760px) { .leitura { grid-template-columns: 1fr; } }
+
+  /* Passar primeiro */
+  .passar { display: grid; gap: 12px; }
+  .acao { display: grid; grid-template-columns: 150px 1fr; gap: 18px; background: #fff; border: 1px solid var(--linha); border-radius: var(--raio); padding: 18px 20px; }
+  .acao .quando { font: 800 13px var(--titulo); letter-spacing: .08em; text-transform: uppercase; color: var(--cinza-2); }
+  .acao.primeira { border: 2px solid var(--azul); background: var(--azul-suave); }
+  .acao.primeira .quando { color: var(--azul); }
+  .acao .de { font-size: 13.5px; color: var(--cinza); margin-bottom: 4px; }
+  .acao .faz { font-weight: 600; font-size: 16.5px; line-height: 1.45; }
+  .vazio-passar { color: var(--cinza); background: #fff; border: 1px dashed #CBD5E1; border-radius: var(--raio); padding: 18px 20px; }
+  @media (max-width: 640px) { .acao { grid-template-columns: 1fr; gap: 6px; } }
+  .todas summary { cursor: pointer; font-weight: 700; color: var(--azul); margin-top: 16px; }
+  .todas table { margin-top: 12px; }
+
+  /* Sinais de autonomia */
+  .anda li { display: flex; gap: 12px; }
+  .anda input { width: 18px; height: 18px; flex: 0 0 18px; margin-top: 3px; accent-color: var(--ok); }
+  .anda.lista-check li::before { display: none; }
+  .anda.lista-check li { padding-left: 0; }
+
+  @media print {
+    section { padding: 10px 0; break-inside: avoid; }
+    .faixa { opacity: 1; }
+    .faixa:not(.ativa) { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topo no-print">
+  <div class="wrap">
+    <a class="assinatura" href="../">Lucas Pastorelli</a>
+    <span class="selo">Material gratuito</span>
+  </div>
+</header>
+
+<main>
+  <div class="wrap heroi">
+    <span class="rotulo">Diagnóstico · 8 sinais e a conta</span>
+    <h1>Quanto da venda depende só de <mark>você</mark>?</h1>
+    <p class="sub">Em 10 minutos você descobre quanto do comercial ainda passa pelas suas mãos e o que entregar primeiro para o time.</p>
+    <div class="meta-linha no-print">
+      <span>10 minutos</span>
+      <span>8 perguntas de sim ou não</span>
+      <span>Para o dono ou o sócio</span>
+    </div>
+  </div>
+
+  <section class="no-print">
+    <div class="wrap">
+      <div class="sec-titulo"><span class="sec-num">01</span><h2>Como usar</h2></div>
+      <div class="passos">
+        <div class="passo"><b>1</b><p><strong>Marque os 8 sinais</strong> pensando no último mês, não no mês ideal. Na dúvida, marque sim.</p></div>
+        <div class="passo"><b>2</b><p><strong>Faça a conta</strong> das vendas do mês: quantas fecharam e quantas passaram por você.</p></div>
+        <div class="passo"><b>3</b><p><strong>Comece pela primeira ação</strong> que aparece no fim. Uma só. Refaça o diagnóstico em 30 dias.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-titulo"><span class="sec-num">02</span><h2>Os 8 sinais</h2></div>
+      <p class="intro no-print">Fica salvo neste navegador. Quer ver como fica preenchido? Use o exemplo.</p>
+      <div class="acoes no-print">
+        <button class="btn" data-acao="exemplo" type="button">Ver exemplo preenchido</button>
+        <button class="btn" data-acao="sair-exemplo" type="button" hidden>Voltar para o meu diagnóstico</button>
+        <button class="btn primario" data-acao="imprimir" type="button">Imprimir</button>
+        <button class="btn" data-acao="limpar" type="button">Limpar</button>
+        <span class="aviso-exemplo">Valores de exemplo</span>
+        <span class="salvo"></span>
+      </div>
+      <div class="sinais" id="sinais"></div>
+      <div class="placar" aria-live="polite">
+        <div class="grande"><span id="qtd-sim">0</span><small> de 8</small></div>
+        <div style="flex:1">
+          <div class="pequeno mudo" style="margin-bottom:6px">sinais marcados com sim</div>
+          <div class="barra"><i id="barra"></i></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-titulo"><span class="sec-num">03</span><h2>A conta: quanto da venda passa por você</h2></div>
+      <p class="intro">Conte uma venda como "passou por você" se, para fechar, você precisou responder, revisar, aprovar, negociar ou estar na conversa.</p>
+      <div class="conta-grade">
+        <div class="campo-conta">
+          <label for="vendas">Vendas fechadas no mês</label>
+          <p>Use o último mês completo.</p>
+          <input id="vendas" type="number" min="0" step="1" inputmode="numeric" data-k="vendas" placeholder="0">
+        </div>
+        <div class="campo-conta">
+          <label for="passaram">Quantas passaram por você</label>
+          <p>Respondeu, revisou, aprovou, negociou ou fechou.</p>
+          <input id="passaram" type="number" min="0" step="1" inputmode="numeric" data-k="passaram" placeholder="0">
+        </div>
+        <div class="pct" aria-live="polite">
+          <div class="r">Depende de você</div>
+          <div class="v" id="pct">–</div>
+          <div class="f" id="pct-frase">Preencha os dois números.</div>
+        </div>
+      </div>
+      <div class="erro-conta" id="erro-conta">O número de vendas que passaram por você não pode ser maior que o total de vendas.</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-titulo"><span class="sec-num">04</span><h2>O que o resultado quer dizer</h2></div>
+      <div class="leitura">
+        <div class="leitura-col">
+          <h3 class="col">Pelos sinais</h3>
+          <div class="faixa f-ok" data-faixa-s="ok"><span class="tag">0 a 2 sinais</span><h3>O time já anda boa parte sem você</h3><p>Você ainda entra em pontos específicos. Resolva esses pontos um por vez e mantenha a rotina que já funciona.</p></div>
+          <div class="faixa f-at" data-faixa-s="at"><span class="tag">3 a 5 sinais</span><h3>Você virou o caminho de algumas decisões</h3><p>O time trabalha, mas para nas mesmas portas: as que só você abre. Passe uma porta por vez para o time.</p></div>
+          <div class="faixa f-ur" data-faixa-s="ur"><span class="tag">6 a 8 sinais</span><h3>O time só anda se você ficar em cima</h3><p>Não é falta de esforço do time. É falta de direção que não dependa de você. O problema é de rotina, não de pessoas.</p></div>
+        </div>
+        <div class="leitura-col">
+          <h3 class="col">Pela conta</h3>
+          <div class="faixa f-ok" data-faixa-c="ok"><span class="tag">até 30%</span><h3>A maior parte da venda roda sem você</h3><p>Seu tempo pode ir para o que só o dono faz: direção, parcerias, clientes estratégicos.</p></div>
+          <div class="faixa f-at" data-faixa-c="at"><span class="tag">31% a 60%</span><h3>Você está em boa parte das vendas</h3><p>Se você parar uma semana, o número cai. Vale ver em que etapa as vendas passam por você: quase sempre é a mesma.</p></div>
+          <div class="faixa f-ur" data-faixa-c="ur"><span class="tag">acima de 60%</span><h3>A venda depende de você</h3><p>O comercial tem o tamanho da sua agenda. Crescer, nesse cenário, significa trabalhar mais horas.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-titulo"><span class="sec-num">05</span><h2>O que passar primeiro para o time</h2></div>
+      <p class="intro">A ordem começa pelo que é mais simples de entregar e libera mais tempo seu. Mesmo com vários sinais, comece por um só e espere ele rodar sem você por duas semanas.</p>
+      <div class="passar" id="passar"></div>
+      <details class="todas">
+        <summary>Ver a ação para cada um dos 8 sinais</summary>
+        <div class="cartao" style="margin-top:12px">
+          <table class="tabela" id="tabela-todas"><thead><tr><th>Sinal</th><th>O que passar para o time</th></tr></thead><tbody></tbody></table>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-titulo"><span class="sec-num">06</span><h2>Como saber que o time já anda sem você cobrar</h2></div>
+      <p class="intro">Confira daqui a 30 dias. Cada item marcado é uma parte do comercial que saiu das suas mãos.</p>
+      <div class="cartao">
+        <ul class="lista-check anda">
+          <li><input type="checkbox" data-k="a1" id="a1"><label for="a1">Você ficou fora alguns dias e o número da semana não caiu.</label></li>
+          <li><input type="checkbox" data-k="a2" id="a2"><label for="a2">A prioridade do mês está escrita e qualquer pessoa do time sabe dizer qual é.</label></li>
+          <li><input type="checkbox" data-k="a3" id="a3"><label for="a3">Os números da semana chegam até você sem você pedir.</label></li>
+          <li><input type="checkbox" data-k="a4" id="a4"><label for="a4">Proposta sai no prazo sem a sua revisão, dentro de um modelo combinado.</label></li>
+          <li><input type="checkbox" data-k="a5" id="a5"><label for="a5">Quando precisa de você, o time chega com a decisão pronta e pede só a sua confirmação.</label></li>
+          <li><input type="checkbox" data-k="a6" id="a6"><label for="a6">Ao refazer a conta, a porcentagem que depende de você caiu.</label></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="no-print">
+    <div class="wrap">
+      <div class="proximo">
+        <div>
+          <h2>O próximo passo</h2>
+          <p>Se quiser olhar o resultado do seu diagnóstico junto, é só pedir uma conversa de 20 minutos. Pode ser por mensagem no LinkedIn.</p>
+        </div>
+        <a class="btn" data-contato href="#">Pedir conversa →</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <div class="wrap">
+    <span class="assinatura">Lucas Pastorelli</span>
+    <span>Material gratuito · <span data-ano></span></span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  const SINAIS = [
+    { t: "O lead só avança depois que você responde.",
+      a: "Escreva as 5 respostas que você mais dá aos clientes e deixe o time responder com elas. Você só entra quando o caso fugir da lista." },
+    { t: "A proposta só sai depois que você revisa.",
+      a: "Monte um modelo de proposta com o que o time pode mudar e o que não pode. Você revisa só as propostas acima de um valor que você define." },
+    { t: "O time não fecha sem falar com você.",
+      a: "Escreva até onde o vendedor decide sozinho: prazo, condição de pagamento e desconto. Acima disso, ele traz a decisão pronta e você só confirma." },
+    { t: "Quando você viaja, a semana de vendas cai.",
+      a: "Coloque no calendário uma rotina fixa (segunda define, quarta confere, sexta olha o número) com alguém do time conduzindo, não você." },
+    { t: "Só você sabe qual é a prioridade comercial do mês.",
+      a: "Escreva a prioridade do mês numa frase e fale na reunião de segunda. Peça para cada pessoa repetir com as próprias palavras." },
+    { t: "Cliente importante só fala com você.",
+      a: "Escolha uma pessoa do time para cada cliente importante. Participe junto das duas próximas conversas e depois saia." },
+    { t: "O time te chama por mensagem, a qualquer hora, para decidir coisas pequenas.",
+      a: "Junte as perguntas pequenas da semana e responda todas numa conversa fixa de quarta. O que se repetir vira regra escrita." },
+    { t: "Os números da semana só aparecem quando você pede.",
+      a: "Combine quem traz os números toda sexta, quais são e até que horas. Você para de pedir e passa a receber." }
+  ];
+  // Ordem de entrega: do mais simples de passar para o mais trabalhoso (índices de SINAIS).
+  const ORDEM = [4, 7, 6, 0, 1, 2, 5, 3];
+
+  const box = document.getElementById("sinais");
+  box.innerHTML = SINAIS.map((s, i) => `
+    <div class="sinal" data-sinal="${i}">
+      <span class="num">${i + 1}</span>
+      <span class="txt" id="st${i}">${s.t}</span>
+      <div class="sn" role="radiogroup" aria-labelledby="st${i}">
+        <label><input type="radio" name="s${i}" value="sim" data-k="s${i}"><span class="s">Sim</span></label>
+        <label><input type="radio" name="s${i}" value="nao" data-k="s${i}"><span class="n">Não</span></label>
+      </div>
+    </div>`).join("");
+
+  document.querySelector("#tabela-todas tbody").innerHTML =
+    ORDEM.map(i => `<tr><td>${i + 1}. ${SINAIS[i].t}</td><td>${SINAIS[i].a}</td></tr>`).join("");
+
+  function faixa(attr, chave) {
+    document.querySelectorAll(`[${attr}]`).forEach(el => el.classList.toggle("ativa", el.getAttribute(attr) === chave));
+  }
+
+  function calcular(d) {
+    // Sinais
+    let sim = 0, respondidos = 0;
+    SINAIS.forEach((_, i) => {
+      const v = d["s" + i];
+      const card = box.querySelector(`[data-sinal="${i}"]`);
+      card.classList.toggle("marcou-sim", v === "sim");
+      card.classList.toggle("marcou-nao", v === "nao");
+      if (v) respondidos++;
+      if (v === "sim") sim++;
+    });
+    document.getElementById("qtd-sim").textContent = sim;
+    document.getElementById("barra").style.width = (sim / 8 * 100) + "%";
+    faixa("data-faixa-s", respondidos === 0 ? "" : sim <= 2 ? "ok" : sim <= 5 ? "at" : "ur");
+
+    // Conta
+    const vendas = parseInt(d.vendas, 10), passaram = parseInt(d.passaram, 10);
+    const pctEl = document.getElementById("pct"), frase = document.getElementById("pct-frase");
+    const erro = document.getElementById("erro-conta");
+    erro.style.display = "none";
+    if (vendas > 0 && passaram >= 0 && !isNaN(passaram)) {
+      if (passaram > vendas) {
+        erro.style.display = "block";
+        pctEl.textContent = "–"; frase.textContent = "Confira os números.";
+        faixa("data-faixa-c", "");
+      } else {
+        const p = Math.round(passaram / vendas * 100);
+        pctEl.textContent = p + "%";
+        frase.textContent = `De ${vendas} vendas fechadas, ${passaram} passaram por você.`;
+        faixa("data-faixa-c", p <= 30 ? "ok" : p <= 60 ? "at" : "ur");
+      }
+    } else {
+      pctEl.textContent = "–"; frase.textContent = "Preencha os dois números.";
+      faixa("data-faixa-c", "");
+    }
+
+    // O que passar primeiro
+    const marcados = ORDEM.filter(i => d["s" + i] === "sim");
+    const alvo = document.getElementById("passar");
+    if (!marcados.length) {
+      alvo.innerHTML = `<div class="vazio-passar">${respondidos ? "Nenhum sinal marcado com sim. Confira os itens do bloco 06 para ter certeza de que o time já anda sozinho." : "Marque os 8 sinais e as ações aparecem aqui, na ordem em que vale passar cada uma para o time."}</div>`;
+    } else {
+      const rot = ["Comece por aqui", "Depois", "Em seguida"];
+      alvo.innerHTML = marcados.slice(0, 3).map((i, k) => `
+        <div class="acao ${k === 0 ? "primeira" : ""}">
+          <div class="quando">${rot[k]}</div>
+          <div><div class="de">Sinal ${i + 1}: ${SINAIS[i].t}</div><div class="faz">${SINAIS[i].a}</div></div>
+        </div>`).join("") +
+        (marcados.length > 3 ? `<p class="mudo pequeno" style="margin:4px 0 0">Mais ${marcados.length - 3} sinal(is) marcado(s): veja a tabela completa abaixo. Um por vez.</p>` : "");
+    }
+  }
+
+  window.MATERIAL = {
+    chave: "dono",
+    aoMudar: calcular,
+    exemplo: {
+      s0: "sim", s1: "sim", s2: "sim", s3: "sim", s4: "sim", s5: "nao", s6: "sim", s7: "nao",
+      vendas: "10", passaram: "6"
+    }
+  };
+})();
+</script>
+<script src="../assets/base.js"></script>
+</body>
+</html>

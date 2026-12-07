@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Materiais gratuitos · Lucas Pastorelli</title>
+<meta name="description" content="Ferramentas gratuitas para donos e gestores de empresas B2B colocarem o time comercial para rodar sem depender do dono.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/estilo.css">
+<style>
+  .lista-mat { display: grid; gap: 14px; }
+  .mat { display: grid; grid-template-columns: 64px 1fr auto; gap: 20px; align-items: center; background: #fff; border: 1px solid var(--linha); border-radius: var(--raio); padding: 22px 24px; text-decoration: none; color: var(--tinta); box-shadow: var(--sombra); transition: border-color .15s, transform .15s; }
+  .mat:hover { border-color: var(--azul); transform: translateY(-1px); }
+  .mat .n { font: 800 30px var(--titulo); color: var(--azul); }
+  .mat h3 { font-size: 21px; }
+  .mat p { margin: 6px 0 0; color: var(--cinza); font-size: 15.5px; }
+  .mat .tipo { font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--vermelho); margin-bottom: 4px; }
+  .mat .ir { font-weight: 700; color: var(--azul); white-space: nowrap; }
+  @media (max-width: 640px) { .mat { grid-template-columns: 1fr; gap: 8px; } }
+</style>
+</head>
+<body>
+<header class="topo">
+  <div class="wrap">
+    <a class="assinatura" href="./">Lucas Pastorelli</a>
+    <span class="selo">Materiais gratuitos</span>
+  </div>
+</header>
+
+<main>
+  <div class="wrap heroi">
+    <span class="rotulo">Para donos e gestores de empresas B2B</span>
+    <h1>Ferramentas para o comercial rodar <mark>sem você</mark> em cima</h1>
+    <p class="sub">Cada uma resolve um problema só e leva 10 minutos. Funcionam no navegador ou impressas.</p>
+  </div>
+
+  <section>
+    <div class="wrap lista-mat">
+      <a class="mat" href="prioridade/">
+        <span class="n">01</span>
+        <div><div class="tipo">Matriz</div><h3>As 20 coisas da sua lista: qual vem primeiro?</h3><p>Dê nota a cada item com 3 perguntas e saia com uma prioridade para a semana.</p></div>
+        <span class="ir">Abrir →</span>
+      </a>
+      <a class="mat" href="rotina/">
+        <span class="n">02</span>
+        <div><div class="tipo">Checklist · 1 página</div><h3>A rotina da semana do time comercial</h3><p>O que o time faz na segunda, na quarta e na sexta, o que o gestor olha e o que cortar.</p></div>
+        <span class="ir">Abrir →</span>
+      </a>
+      <a class="mat" href="dono/">
+        <span class="n">03</span>
+        <div><div class="tipo">Diagnóstico</div><h3>Quanto da venda depende só de você?</h3><p>8 sinais, a conta e o que passar primeiro para o time.</p></div>
+        <span class="ir">Abrir →</span>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <div class="wrap">
+    <span class="assinatura">Lucas Pastorelli</span>
+    <span>Materiais gratuitos · <span data-ano></span></span>
+  </div>
+</footer>
+<script>document.querySelectorAll("[data-ano]").forEach(s => s.textContent = new Date().getFullYear());</script>
+</body>
+</html>
