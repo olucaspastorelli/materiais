@@ -178,3 +178,30 @@ select { cursor: pointer; }
   .cartao { box-shadow: none; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
+
+/* Banners de reunião (topo e fim) */
+.banner-topo { background: var(--azul); color: #fff; }
+.banner-topo .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 12px; padding-bottom: 12px; }
+.banner-topo p { margin: 0; font-size: 15px; line-height: 1.45; color: #E4EBFF; }
+.banner-topo p strong { color: #fff; font-weight: 700; }
+.banner-topo p::before { content: ""; display: inline-block; width: 16px; height: 4px; border-radius: 2px; background: var(--vermelho); vertical-align: middle; margin-right: 10px; }
+.banner-topo .btn { background: #fff; color: var(--azul); border-color: #fff; white-space: nowrap; padding: 9px 16px; }
+.banner-topo .btn:hover { background: var(--azul-claro); color: var(--azul-escuro); }
+@media (max-width: 640px) {
+  .banner-topo .wrap { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .banner-topo .btn { width: 100%; justify-content: center; }
+}
+
+.banner-fim { position: relative; overflow: hidden; background: var(--tinta); color: #fff; border-radius: 20px; padding: 40px; display: grid; grid-template-columns: 1fr auto; gap: 28px; align-items: center; }
+.banner-fim::after { content: ""; position: absolute; right: -80px; top: -80px; width: 260px; height: 260px; border-radius: 50%; background: var(--azul); opacity: .55; }
+.banner-fim > * { position: relative; z-index: 1; }
+.banner-fim .rotulo { color: #FF8A95; margin-bottom: 10px; }
+.banner-fim h2 { color: #fff; font-size: clamp(26px, 3.6vw, 36px); max-width: 20ch; }
+.banner-fim p { margin: 12px 0 0; color: #CBD5E1; max-width: 50ch; }
+.banner-fim .lista-fim { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 6px; font-size: 15px; color: #E2E8F0; }
+.banner-fim .lista-fim li::before { content: "→ "; color: #9FB4FF; font-weight: 700; }
+.banner-fim .btn { background: #fff; color: var(--azul); border-color: #fff; font-size: 16.5px; padding: 15px 24px; white-space: nowrap; }
+.banner-fim .btn:hover { background: var(--azul-claro); }
+.banner-fim .alt { display: block; margin-top: 10px; font-size: 13px; color: #94A3B8; text-align: center; }
+@media (max-width: 720px) { .banner-fim { grid-template-columns: 1fr; padding: 28px; } .banner-fim .btn { width: 100%; justify-content: center; } }
+@media print { .banner-topo, .banner-fim { display: none !important; } }
