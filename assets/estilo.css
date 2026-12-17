@@ -179,29 +179,47 @@ select { cursor: pointer; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
 
-/* Banners de reunião (topo e fim) */
-.banner-topo { background: var(--azul); color: #fff; }
-.banner-topo .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 12px; padding-bottom: 12px; }
-.banner-topo p { margin: 0; font-size: 15px; line-height: 1.45; color: #E4EBFF; }
-.banner-topo p strong { color: #fff; font-weight: 700; }
-.banner-topo p::before { content: ""; display: inline-block; width: 16px; height: 4px; border-radius: 2px; background: var(--vermelho); vertical-align: middle; margin-right: 10px; }
-.banner-topo .btn { background: #fff; color: var(--azul); border-color: #fff; white-space: nowrap; padding: 9px 16px; }
-.banner-topo .btn:hover { background: var(--azul-claro); color: var(--azul-escuro); }
-@media (max-width: 640px) {
-  .banner-topo .wrap { flex-direction: column; align-items: flex-start; gap: 10px; }
-  .banner-topo .btn { width: 100%; justify-content: center; }
-}
 
-.banner-fim { position: relative; overflow: hidden; background: var(--tinta); color: #fff; border-radius: 20px; padding: 40px; display: grid; grid-template-columns: 1fr auto; gap: 28px; align-items: center; }
-.banner-fim::after { content: ""; position: absolute; right: -80px; top: -80px; width: 260px; height: 260px; border-radius: 50%; background: var(--azul); opacity: .55; }
-.banner-fim > * { position: relative; z-index: 1; }
-.banner-fim .rotulo { color: #FF8A95; margin-bottom: 10px; }
-.banner-fim h2 { color: #fff; font-size: clamp(26px, 3.6vw, 36px); max-width: 20ch; }
-.banner-fim p { margin: 12px 0 0; color: #CBD5E1; max-width: 50ch; }
-.banner-fim .lista-fim { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 6px; font-size: 15px; color: #E2E8F0; }
-.banner-fim .lista-fim li::before { content: "→ "; color: #9FB4FF; font-weight: 700; }
-.banner-fim .btn { background: #fff; color: var(--azul); border-color: #fff; font-size: 16.5px; padding: 15px 24px; white-space: nowrap; }
-.banner-fim .btn:hover { background: var(--azul-claro); }
-.banner-fim .alt { display: block; margin-top: 10px; font-size: 13px; color: #94A3B8; text-align: center; }
-@media (max-width: 720px) { .banner-fim { grid-template-columns: 1fr; padding: 28px; } .banner-fim .btn { width: 100%; justify-content: center; } }
+/* Banners de reunião · azul-marinho e dourado (mesmo fundo da foto) */
+:root { --marinho: #142B4B; --marinho-2: #1B3A63; --ouro: #CFAE70; --ouro-escuro: #B8965A; }
+.btn-ouro {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  background: var(--ouro); color: var(--marinho); border: 0; border-radius: 999px;
+  font: 700 16px var(--texto); padding: 14px 26px; text-decoration: none; cursor: pointer;
+  box-shadow: 0 6px 20px rgba(207, 174, 112, .25); transition: background .15s, transform .15s;
+}
+.btn-ouro:hover { background: #DABD86; transform: translateY(-1px); }
+.btn-ouro:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.foto-lucas { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 70%, transparent), linear-gradient(to right, transparent, #000 18%, #000 85%, transparent);
+  -webkit-mask-composite: source-in; mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 70%, transparent), linear-gradient(to right, transparent, #000 18%, #000 85%, transparent);
+  mask-composite: intersect; }
+
+.banner-topo { background: radial-gradient(120% 140% at 85% 0%, var(--marinho-2), var(--marinho) 60%); color: #fff; overflow: hidden; }
+.banner-topo .wrap { display: grid; grid-template-columns: 1fr 230px; gap: 24px; align-items: end; min-height: 250px; }
+.banner-topo .bt-texto { align-self: center; padding: 28px 0; }
+.banner-topo .bt-rotulo { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--ouro); }
+.banner-topo .bt-titulo { font: 800 clamp(24px, 3.4vw, 34px)/1.15 var(--titulo); letter-spacing: -.02em; margin: 10px 0 20px; max-width: 18ch; }
+.banner-topo .bt-titulo em, .banner-fim h2 em { font-style: normal; color: var(--ouro); }
+.banner-topo .bt-foto { height: 250px; }
+
+.banner-fim { background: radial-gradient(110% 120% at 80% 10%, var(--marinho-2), var(--marinho) 62%); color: #fff; border-radius: 26px; overflow: hidden;
+  display: grid; grid-template-columns: 1.05fr 1fr; grid-template-areas: "texto foto" "botao botao"; box-shadow: 0 20px 50px rgba(20, 43, 75, .28); }
+.banner-fim .bf-texto { grid-area: texto; align-self: center; padding: 44px 10px 24px 44px; }
+.banner-fim h2 { color: #fff; font-size: clamp(30px, 4.4vw, 44px); line-height: 1.1; font-weight: 800; }
+.banner-fim p { margin: 18px 0 0; color: #C9D3E3; font-size: 18px; max-width: 30ch; }
+.banner-fim .bf-foto { grid-area: foto; height: 440px; margin-top: 20px; }
+.banner-fim .bf-botao { grid-area: botao; padding: 0 44px 40px; margin-top: -36px; position: relative; z-index: 1; }
+.banner-fim .bf-botao .btn-ouro { width: 100%; font-size: 18px; padding: 20px; }
+
+@media (max-width: 720px) {
+  .banner-topo .wrap { grid-template-columns: 1fr 120px; gap: 10px; min-height: 0; }
+  .banner-topo .bt-texto { padding: 22px 0; }
+  .banner-topo .bt-foto { height: 170px; }
+  .banner-topo .btn-ouro { padding: 12px 18px; font-size: 15px; }
+  .banner-fim { grid-template-columns: 1fr; grid-template-areas: "texto" "foto" "botao"; border-radius: 20px; }
+  .banner-fim .bf-texto { padding: 30px 24px 0; }
+  .banner-fim .bf-foto { height: 340px; margin-top: 10px; }
+  .banner-fim .bf-botao { padding: 0 20px 24px; margin-top: -30px; }
+}
 @media print { .banner-topo, .banner-fim { display: none !important; } }

@@ -4,16 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A rotina da semana do time comercial em 1 página · Lucas Pastorelli</title>
-<meta name="description" content="A folha com o que o time comercial faz toda segunda, quarta e sexta, o que o gestor olha toda semana, o horário de cada reunião e o que cortar. Material gratuito.">
+<meta name="description" content="O que o time comercial faz na segunda, na quarta e na sexta, o que o gestor olha e o que cortar. Uma folha para colar na parede. Material gratuito.">
 <meta property="og:title" content="A rotina da semana do time comercial em 1 página">
-<meta property="og:description" content="Imprima, preencha os horários e coloque na parede do comercial. Material gratuito de Lucas Pastorelli.">
+<meta property="og:description" content="Preencha, imprima e cole na parede do comercial. Material gratuito de Lucas Pastorelli.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/estilo.css">
 <style>
-  /* A folha */
   .folha { background: #fff; border: 1px solid var(--linha); border-radius: var(--raio); box-shadow: var(--sombra); padding: 30px; }
   .folha-cab { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; padding-bottom: 16px; border-bottom: 3px solid var(--tinta); }
   .folha-cab h3 { font-size: 26px; font-weight: 800; }
@@ -64,14 +63,14 @@
     section { padding: 0; }
     .wrap { padding: 0; max-width: none; }
     #folha { border: 0; padding: 0; box-shadow: none; break-inside: avoid; }
-    .prioridade-semana { margin: 10px 0; padding: 8px 12px; }
-    .dia-topo { padding: 8px 12px; }
-    .hora { padding: 6px 12px; }
-    .bloco { padding: 10px 12px; }
     .folha-cab h3 { font-size: 20pt; }
     .dias { grid-template-columns: repeat(3, 1fr) !important; }
     .baixo { grid-template-columns: 1.15fr 1fr !important; }
     .dia li, .bloco li { font-size: 9.5pt; padding: 4px 0; }
+    .prioridade-semana { margin: 10px 0; padding: 8px 12px; }
+    .dia-topo { padding: 8px 12px; }
+    .hora { padding: 6px 12px; }
+    .bloco { padding: 10px 12px; }
     input[type="text"], input[type="time"] { border: 0; border-bottom: 1px solid #94A3B8; border-radius: 0; background: transparent; }
     .hora input { border: 0; border-bottom: 1px solid #94A3B8; background: transparent; }
   }
@@ -81,8 +80,12 @@
 
 <div class="banner-topo no-print">
   <div class="wrap">
-    <p><strong>Quer o comercial vendendo sem você em cima?</strong> Vamos conversar sobre a sua empresa.</p>
-    <a class="btn" data-contato href="#">Agendar conversa →</a>
+    <div class="bt-texto">
+      <span class="bt-rotulo">Lucas Pastorelli · gestão comercial B2B</span>
+      <p class="bt-titulo">Quer destravar o seu time <em>sem precisar ficar em cima?</em></p>
+      <a class="btn-ouro" data-contato href="#">Agendar conversa →</a>
+    </div>
+    <div class="bt-foto"><img class="foto-lucas" src="../assets/img/lucas.jpg" alt="Lucas Pastorelli" width="512" height="762"></div>
   </div>
 </div>
 
@@ -93,15 +96,15 @@
   </div>
 </header>
 
-<main class="no-print-wrap">
+<main>
   <div class="wrap heroi no-print">
-    <span class="rotulo">Material gratuito · checklist de 1 página</span>
+    <span class="rotulo">Material gratuito · checklist</span>
     <h1>A rotina da semana do time <mark>comercial</mark> em 1 página</h1>
-    <p class="sub">Em 10 minutos você define quando o time se reúne, o que cada um faz e o que você confere, numa folha para colar na parede.</p>
+    <p class="sub">Quem faz o quê na segunda, na quarta e na sexta. Preencha, imprima e cole na parede.</p>
     <div class="meta-linha">
-      <span>10 minutos para preencher</span>
-      <span>Funciona com papel e caneta</span>
-      <span>Para o dono ou o gestor do time</span>
+      <span>10 minutos</span>
+      <span>Papel e caneta</span>
+      <span>Para o dono ou o gestor</span>
     </div>
   </div>
 
@@ -109,17 +112,18 @@
     <div class="wrap">
       <div class="sec-titulo"><span class="sec-num">01</span><h2>Como usar</h2></div>
       <div class="passos">
-        <div class="passo"><b>1</b><p><strong>Preencha os horários</strong> das três reuniões e quem conduz cada uma. Escolha horários que o time consegue cumprir toda semana.</p></div>
-        <div class="passo"><b>2</b><p><strong>Imprima e cole na parede</strong> do comercial, ou fixe no grupo do time. A folha precisa estar à vista de todos.</p></div>
-        <div class="passo"><b>3</b><p><strong>Siga por 4 semanas</strong> antes de mudar qualquer coisa. Na primeira semana a rotina parece estranha; na quarta, ela já roda sozinha.</p></div>
+        <div class="passo"><b>1</b><p><strong>Preencha</strong> os horários e quem conduz cada reunião.</p></div>
+        <div class="passo"><b>2</b><p><strong>Imprima</strong> e cole na parede do comercial.</p></div>
+        <div class="passo"><b>3</b><p><strong>Siga 4 semanas</strong> antes de mudar qualquer coisa.</p></div>
       </div>
+      <div class="destaque vermelho"><p><strong>Atenção:</strong> a rotina só pega se as três reuniões acontecerem mesmo quando você falta. Escolha desde já quem conduz no seu lugar.</p></div>
     </div>
   </section>
 
   <section>
     <div class="wrap">
       <div class="sec-titulo no-print"><span class="sec-num">02</span><h2>A folha</h2></div>
-      <p class="intro no-print">Os campos dá para preencher aqui mesmo: o que você escrever fica salvo neste navegador. Quer ver uma folha pronta antes? Clique em "Ver exemplo preenchido".</p>
+      <p class="intro no-print">Preencha aqui ou imprima em branco. O que você escrever fica salvo neste navegador.</p>
 
       <div class="acoes no-print">
         <button class="btn" data-acao="exemplo" type="button">Ver exemplo preenchido</button>
@@ -140,8 +144,8 @@
         </div>
 
         <div class="prioridade-semana">
-          <label for="f-prio">Prioridade desta semana</label>
-          <input id="f-prio" type="text" data-k="prioridade" placeholder="uma só, escrita numa frase (definida na segunda)">
+          <label for="f-prio">Prioridade da semana</label>
+          <input id="f-prio" type="text" data-k="prioridade" placeholder="uma só, numa frase">
         </div>
 
         <div class="dias">
@@ -149,9 +153,9 @@
             <div class="dia-topo"><div class="verbo">Definir</div><div class="nome">Segunda</div></div>
             <div class="hora"><label for="h-seg">Reunião às</label><input id="h-seg" type="time" data-k="h_seg"><span class="dur">20 min</span></div>
             <ul>
-              <li><input class="caixa" type="checkbox" data-k="c_seg1" aria-label="feito"><span>O que ficou da semana passada: termina, passa adiante ou sai da lista.</span></li>
-              <li><input class="caixa" type="checkbox" data-k="c_seg2" aria-label="feito"><span>Escolher <strong>a prioridade da semana</strong> (uma só) e escrever no topo da folha.</span></li>
-              <li><input class="caixa" type="checkbox" data-k="c_seg3" aria-label="feito"><span>Cada pessoa diz quais clientes vai procurar e quais retornos deve.</span></li>
+              <li><input class="caixa" type="checkbox" data-k="c_seg1" aria-label="feito"><span>Fechar o que ficou da semana passada.</span></li>
+              <li><input class="caixa" type="checkbox" data-k="c_seg2" aria-label="feito"><span>Escolher <strong>a prioridade</strong>. Uma só.</span></li>
+              <li><input class="caixa" type="checkbox" data-k="c_seg3" aria-label="feito"><span>Cada um diz quem vai procurar e que retornos deve.</span></li>
               <li><input class="caixa" type="checkbox" data-k="c_seg4" aria-label="feito"><span>Combinar quem faz o quê até quarta.</span></li>
             </ul>
           </div>
@@ -160,10 +164,10 @@
             <div class="dia-topo"><div class="verbo">Conferir</div><div class="nome">Quarta</div></div>
             <div class="hora"><label for="h-qua">Reunião às</label><input id="h-qua" type="time" data-k="h_qua"><span class="dur">15 min</span></div>
             <ul>
-              <li><input class="caixa" type="checkbox" data-k="c_qua1" aria-label="feito"><span>A prioridade da semana está andando? Sim, não ou em parte.</span></li>
-              <li><input class="caixa" type="checkbox" data-k="c_qua2" aria-label="feito"><span>O que travou e quem destrava, com data.</span></li>
-              <li><input class="caixa" type="checkbox" data-k="c_qua3" aria-label="feito"><span>Retornos atrasados: algum cliente está esperando resposta?</span></li>
-              <li><input class="caixa" type="checkbox" data-k="c_qua4" aria-label="feito"><span>Ajustar o caminho. <strong>Não trocar a prioridade</strong> no meio da semana.</span></li>
+              <li><input class="caixa" type="checkbox" data-k="c_qua1" aria-label="feito"><span>A prioridade anda? Sim, não ou em parte.</span></li>
+              <li><input class="caixa" type="checkbox" data-k="c_qua2" aria-label="feito"><span>O que travou e quem destrava.</span></li>
+              <li><input class="caixa" type="checkbox" data-k="c_qua3" aria-label="feito"><span>Tem cliente esperando resposta?</span></li>
+              <li><input class="caixa" type="checkbox" data-k="c_qua4" aria-label="feito"><span>Ajustar o caminho, <strong>sem trocar a prioridade</strong>.</span></li>
             </ul>
           </div>
 
@@ -171,10 +175,10 @@
             <div class="dia-topo"><div class="verbo">Decidir</div><div class="nome">Sexta</div></div>
             <div class="hora"><label for="h-sex">Reunião às</label><input id="h-sex" type="time" data-k="h_sex"><span class="dur">20 min</span></div>
             <ul>
-              <li><input class="caixa" type="checkbox" data-k="c_sex1" aria-label="feito"><span>Olhar o número da semana (o quadro abaixo).</span></li>
-              <li><input class="caixa" type="checkbox" data-k="c_sex2" aria-label="feito"><span>A prioridade foi feita? Se não, por quê, numa frase.</span></li>
-              <li><input class="caixa" type="checkbox" data-k="c_sex3" aria-label="feito"><span>Decidir a candidata a prioridade da próxima semana.</span></li>
-              <li><input class="caixa" type="checkbox" data-k="c_sex4" aria-label="feito"><span>Cada um deixa anotados os retornos de segunda.</span></li>
+              <li><input class="caixa" type="checkbox" data-k="c_sex1" aria-label="feito"><span>Olhar o número da semana.</span></li>
+              <li><input class="caixa" type="checkbox" data-k="c_sex2" aria-label="feito"><span>A prioridade foi feita? Se não, por quê.</span></li>
+              <li><input class="caixa" type="checkbox" data-k="c_sex3" aria-label="feito"><span>Escolher a candidata da próxima semana.</span></li>
+              <li><input class="caixa" type="checkbox" data-k="c_sex4" aria-label="feito"><span>Anotar os retornos de segunda.</span></li>
             </ul>
           </div>
         </div>
@@ -183,22 +187,22 @@
           <div class="bloco">
             <h4>O que o gestor olha toda semana</h4>
             <ul>
-              <li><input class="caixa" type="checkbox" data-k="g1" aria-label="olhado"><span>A prioridade da semana andou?</span></li>
-              <li><input class="caixa" type="checkbox" data-k="g2" aria-label="olhado"><span>Quantos clientes cada pessoa procurou.</span></li>
-              <li><input class="caixa" type="checkbox" data-k="g3" aria-label="olhado"><span>Quantas conversas ou reuniões com cliente foram marcadas.</span></li>
-              <li><input class="caixa" type="checkbox" data-k="g4" aria-label="olhado"><span>Propostas enviadas e quantas têm próximo passo com data.</span></li>
-              <li><input class="caixa" type="checkbox" data-k="g5" aria-label="olhado"><span>Retornos atrasados: cliente esperando resposta.</span></li>
-              <li><input class="caixa" type="checkbox" data-k="g6" aria-label="olhado"><span>Vendas fechadas no mês até agora, contra a meta.</span></li>
+              <li><input class="caixa" type="checkbox" data-k="g1" aria-label="olhado"><span>A prioridade andou?</span></li>
+              <li><input class="caixa" type="checkbox" data-k="g2" aria-label="olhado"><span>Clientes procurados por pessoa.</span></li>
+              <li><input class="caixa" type="checkbox" data-k="g3" aria-label="olhado"><span>Reuniões com cliente marcadas.</span></li>
+              <li><input class="caixa" type="checkbox" data-k="g4" aria-label="olhado"><span>Propostas com próximo passo e data.</span></li>
+              <li><input class="caixa" type="checkbox" data-k="g5" aria-label="olhado"><span>Clientes esperando resposta.</span></li>
+              <li><input class="caixa" type="checkbox" data-k="g6" aria-label="olhado"><span>Vendas do mês contra a meta.</span></li>
             </ul>
           </div>
           <div class="bloco cortar">
             <h4>O que cortar</h4>
             <ul>
-              <li><span>Reunião que só lê em voz alta o número que já está na planilha.</span></li>
+              <li><span>Reunião para ler número que já está na planilha.</span></li>
               <li><span>Mais de uma prioridade por semana.</span></li>
-              <li><span>Relato longo de cada pessoa: cada uma fala em até 1 minuto.</span></li>
-              <li><span>Decisão tomada no grupo de mensagens. Decisão vai para a reunião.</span></li>
-              <li><span>Relatório que ninguém lê. Se ninguém sentiu falta em 2 semanas, acabou.</span></li>
+              <li><span>Relato longo: cada um fala 1 minuto.</span></li>
+              <li><span>Decisão no grupo de mensagens.</span></li>
+              <li><span>Relatório que ninguém lê.</span></li>
             </ul>
           </div>
         </div>
@@ -209,7 +213,7 @@
         </div>
 
         <div class="folha-pe">
-          <span>Regra da folha: o que não estiver aqui não é reunião.</span>
+          <span>Regra da folha: o que não está aqui não é reunião.</span>
           <span class="assinatura">Lucas Pastorelli</span>
         </div>
       </div>
@@ -223,11 +227,11 @@
         <table class="tabela">
           <thead><tr><th>O que acontece</th><th>O que fazer</th></tr></thead>
           <tbody>
-            <tr><td>A reunião de segunda vira uma hora de conversa.</td><td>Use o relógio. Em 20 minutos só cabem três coisas: o que ficou, a prioridade e quem faz o quê. O resto vai para conversa individual.</td></tr>
-            <tr><td>Na quarta, alguém quer trocar a prioridade.</td><td>Anote a ideia como candidata para sexta. Trocar no meio da semana ensina o time que a prioridade não vale.</td></tr>
-            <tr><td>O time chega na sexta sem o número.</td><td>Combine quem traz cada número e até que horas. Se faltar, a reunião começa pelo número que falta, sem bronca: preenche ali, junto.</td></tr>
-            <tr><td>Você falta e a reunião não acontece.</td><td>A folha tem um campo "Quem conduz". Escolha alguém do time para conduzir pelo menos uma das três reuniões desde a primeira semana.</td></tr>
-            <tr><td>Depois de duas semanas, todo mundo esquece.</td><td>Coloque as três reuniões como compromisso fixo no calendário de todos, com a folha anexada.</td></tr>
+            <tr><td>A reunião vira uma hora de conversa.</td><td>Use o relógio. O que não cabe vai para conversa individual.</td></tr>
+            <tr><td>Na quarta, alguém quer trocar a prioridade.</td><td>Anote como candidata para sexta. Trocar no meio ensina que a prioridade não vale.</td></tr>
+            <tr><td>O time chega na sexta sem o número.</td><td>Combine quem traz cada número. Se faltar, preencham juntos ali, sem bronca.</td></tr>
+            <tr><td>Você falta e a reunião não acontece.</td><td>Alguém do time conduz pelo menos uma das três desde a primeira semana.</td></tr>
+            <tr><td>Em duas semanas, todo mundo esquece.</td><td>Coloque as três reuniões fixas no calendário de todos.</td></tr>
           </tbody>
         </table>
       </div>
@@ -237,20 +241,12 @@
   <section class="no-print">
     <div class="wrap">
       <div class="banner-fim">
-        <div>
-          <span class="rotulo">Próximo passo</span>
-          <h2>Quer montar a rotina do seu time comigo?</h2>
-          <p>Numa conversa a gente vê o que trava o comercial hoje e qual seria a primeira prioridade. Sem apresentação e sem compromisso.</p>
-          <ul class="lista-fim">
-            <li>Você conta como o time trabalha hoje.</li>
-            <li>Eu digo com franqueza onde olharia primeiro.</li>
-            <li>Se não fizer sentido, a gente para por ali.</li>
-          </ul>
+        <div class="bf-texto">
+          <h2>Destrave seu time <em>para vender sem você</em> precisar ficar em cima.</h2>
+          <p>Quer conversar sobre o seu caso? Agende pelo botão. Eu entendo o que te trava hoje e digo como eu resolveria.</p>
         </div>
-        <div>
-          <a class="btn" data-contato href="#">Agendar conversa →</a>
-          <span class="alt">ou me chame por mensagem no LinkedIn</span>
-        </div>
+        <div class="bf-foto"><img class="foto-lucas" src="../assets/img/lucas.jpg" alt="Lucas Pastorelli" width="512" height="762" loading="lazy"></div>
+        <div class="bf-botao"><a class="btn-ouro" data-contato href="#">Agendar conversa →</a></div>
       </div>
     </div>
   </section>

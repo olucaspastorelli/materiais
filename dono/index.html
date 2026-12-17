@@ -94,8 +94,12 @@
 
 <div class="banner-topo no-print">
   <div class="wrap">
-    <p><strong>Quer o comercial vendendo sem você em cima?</strong> Vamos conversar sobre a sua empresa.</p>
-    <a class="btn" data-contato href="#">Agendar conversa →</a>
+    <div class="bt-texto">
+      <span class="bt-rotulo">Lucas Pastorelli · gestão comercial B2B</span>
+      <p class="bt-titulo">Quer destravar o seu time <em>sem precisar ficar em cima?</em></p>
+      <a class="btn-ouro" data-contato href="#">Agendar conversa →</a>
+    </div>
+    <div class="bt-foto"><img class="foto-lucas" src="../assets/img/lucas.jpg" alt="Lucas Pastorelli" width="512" height="762"></div>
   </div>
 </div>
 
@@ -110,7 +114,7 @@
   <div class="wrap heroi">
     <span class="rotulo">Material gratuito · diagnóstico</span>
     <h1>Quanto da venda depende só de <mark>você</mark>?</h1>
-    <p class="sub">Em 10 minutos você descobre quanto do comercial ainda passa pelas suas mãos e o que entregar primeiro para o time.</p>
+    <p class="sub">8 sinais e uma conta. Em 10 minutos você sabe o que passar primeiro para o time.</p>
     <div class="meta-linha no-print">
       <span>10 minutos</span>
       <span>8 perguntas de sim ou não</span>
@@ -122,17 +126,17 @@
     <div class="wrap">
       <div class="sec-titulo"><span class="sec-num">01</span><h2>Como usar</h2></div>
       <div class="passos">
-        <div class="passo"><b>1</b><p><strong>Marque os 8 sinais</strong> pensando no último mês, não no mês ideal. Na dúvida, marque sim.</p></div>
-        <div class="passo"><b>2</b><p><strong>Faça a conta</strong> das vendas do mês: quantas fecharam e quantas passaram por você.</p></div>
-        <div class="passo"><b>3</b><p><strong>Comece pela primeira ação</strong> que aparece no fim. Uma só. Refaça o diagnóstico em 30 dias.</p></div>
+        <div class="passo"><b>1</b><p><strong>Marque os 8 sinais</strong> pensando no último mês.</p></div>
+        <div class="passo"><b>2</b><p><strong>Faça a conta</strong> das vendas que passaram por você.</p></div>
+        <div class="passo"><b>3</b><p><strong>Comece pela primeira ação</strong>. Refaça em 30 dias.</p></div>
       </div>
+      <div class="destaque vermelho"><p><strong>Atenção:</strong> responda pelo mês que aconteceu, não pelo ideal. Na dúvida, marque sim.</p></div>
     </div>
   </section>
 
   <section>
     <div class="wrap">
       <div class="sec-titulo"><span class="sec-num">02</span><h2>Os 8 sinais</h2></div>
-      <p class="intro no-print">Fica salvo neste navegador. Quer ver como fica preenchido? Use o exemplo.</p>
       <div class="acoes no-print">
         <button class="btn" data-acao="exemplo" type="button">Ver exemplo preenchido</button>
         <button class="btn" data-acao="sair-exemplo" type="button" hidden>Voltar para o meu diagnóstico</button>
@@ -154,17 +158,17 @@
 
   <section>
     <div class="wrap">
-      <div class="sec-titulo"><span class="sec-num">03</span><h2>A conta: quanto da venda passa por você</h2></div>
-      <p class="intro">Conte uma venda como "passou por você" se, para fechar, você precisou responder, revisar, aprovar, negociar ou estar na conversa.</p>
+      <div class="sec-titulo"><span class="sec-num">03</span><h2>A conta</h2></div>
+      <p class="intro">Uma venda "passou por você" se você precisou responder, revisar, aprovar, negociar ou fechar.</p>
       <div class="conta-grade">
         <div class="campo-conta">
           <label for="vendas">Vendas fechadas no mês</label>
-          <p>Use o último mês completo.</p>
+          <p>O último mês completo.</p>
           <input id="vendas" type="number" min="0" step="1" inputmode="numeric" data-k="vendas" placeholder="0">
         </div>
         <div class="campo-conta">
           <label for="passaram">Quantas passaram por você</label>
-          <p>Respondeu, revisou, aprovou, negociou ou fechou.</p>
+          <p>Pelo critério acima.</p>
           <input id="passaram" type="number" min="0" step="1" inputmode="numeric" data-k="passaram" placeholder="0">
         </div>
         <div class="pct" aria-live="polite">
@@ -173,25 +177,25 @@
           <div class="f" id="pct-frase">Preencha os dois números.</div>
         </div>
       </div>
-      <div class="erro-conta" id="erro-conta">O número de vendas que passaram por você não pode ser maior que o total de vendas.</div>
+      <div class="erro-conta" id="erro-conta">O número que passou por você não pode ser maior que o total de vendas.</div>
     </div>
   </section>
 
   <section>
     <div class="wrap">
-      <div class="sec-titulo"><span class="sec-num">04</span><h2>O que o resultado quer dizer</h2></div>
+      <div class="sec-titulo"><span class="sec-num">04</span><h2>O que o resultado diz</h2></div>
       <div class="leitura">
         <div class="leitura-col">
           <h3 class="col">Pelos sinais</h3>
-          <div class="faixa f-ok" data-faixa-s="ok"><span class="tag">0 a 2 sinais</span><h3>O time já anda boa parte sem você</h3><p>Você ainda entra em pontos específicos. Resolva esses pontos um por vez e mantenha a rotina que já funciona.</p></div>
-          <div class="faixa f-at" data-faixa-s="at"><span class="tag">3 a 5 sinais</span><h3>Você virou o caminho de algumas decisões</h3><p>O time trabalha, mas para nas mesmas portas: as que só você abre. Passe uma porta por vez para o time.</p></div>
-          <div class="faixa f-ur" data-faixa-s="ur"><span class="tag">6 a 8 sinais</span><h3>O time só anda se você ficar em cima</h3><p>Não é falta de esforço do time. É falta de direção que não dependa de você. O problema é de rotina, não de pessoas.</p></div>
+          <div class="faixa f-ok" data-faixa-s="ok"><span class="tag">0 a 2 sinais</span><h3>O time já anda quase sozinho</h3><p>Resolva os pontos que sobraram, um por vez.</p></div>
+          <div class="faixa f-at" data-faixa-s="at"><span class="tag">3 a 5 sinais</span><h3>Algumas portas só você abre</h3><p>Passe uma porta por vez para o time.</p></div>
+          <div class="faixa f-ur" data-faixa-s="ur"><span class="tag">6 a 8 sinais</span><h3>O time só anda com você em cima</h3><p>Não é falta de esforço. É falta de rotina que não dependa de você.</p></div>
         </div>
         <div class="leitura-col">
           <h3 class="col">Pela conta</h3>
-          <div class="faixa f-ok" data-faixa-c="ok"><span class="tag">até 30%</span><h3>A maior parte da venda roda sem você</h3><p>Seu tempo pode ir para o que só o dono faz: direção, parcerias, clientes estratégicos.</p></div>
-          <div class="faixa f-at" data-faixa-c="at"><span class="tag">31% a 60%</span><h3>Você está em boa parte das vendas</h3><p>Se você parar uma semana, o número cai. Vale ver em que etapa as vendas passam por você: quase sempre é a mesma.</p></div>
-          <div class="faixa f-ur" data-faixa-c="ur"><span class="tag">acima de 60%</span><h3>A venda depende de você</h3><p>O comercial tem o tamanho da sua agenda. Crescer, nesse cenário, significa trabalhar mais horas.</p></div>
+          <div class="faixa f-ok" data-faixa-c="ok"><span class="tag">até 30%</span><h3>A venda roda sem você</h3><p>Seu tempo pode ir para o que só o dono faz.</p></div>
+          <div class="faixa f-at" data-faixa-c="at"><span class="tag">31% a 60%</span><h3>Você está em boa parte das vendas</h3><p>Se você parar uma semana, o número cai.</p></div>
+          <div class="faixa f-ur" data-faixa-c="ur"><span class="tag">acima de 60%</span><h3>A venda depende de você</h3><p>O comercial tem o tamanho da sua agenda.</p></div>
         </div>
       </div>
     </div>
@@ -199,11 +203,11 @@
 
   <section>
     <div class="wrap">
-      <div class="sec-titulo"><span class="sec-num">05</span><h2>O que passar primeiro para o time</h2></div>
-      <p class="intro">A ordem começa pelo que é mais simples de entregar e libera mais tempo seu. Mesmo com vários sinais, comece por um só e espere ele rodar sem você por duas semanas.</p>
+      <div class="sec-titulo"><span class="sec-num">05</span><h2>O que passar primeiro</h2></div>
+      <p class="intro">Do mais simples para o mais trabalhoso. Um por vez: espere rodar duas semanas sem você.</p>
       <div class="passar" id="passar"></div>
       <details class="todas">
-        <summary>Ver a ação para cada um dos 8 sinais</summary>
+        <summary>Ver a ação de cada um dos 8 sinais</summary>
         <div class="cartao" style="margin-top:12px">
           <table class="tabela" id="tabela-todas"><thead><tr><th>Sinal</th><th>O que passar para o time</th></tr></thead><tbody></tbody></table>
         </div>
@@ -213,16 +217,16 @@
 
   <section>
     <div class="wrap">
-      <div class="sec-titulo"><span class="sec-num">06</span><h2>Como saber que o time já anda sem você cobrar</h2></div>
-      <p class="intro">Confira daqui a 30 dias. Cada item marcado é uma parte do comercial que saiu das suas mãos.</p>
+      <div class="sec-titulo"><span class="sec-num">06</span><h2>Como saber que o time já anda sem você</h2></div>
+      <p class="intro">Confira em 30 dias.</p>
       <div class="cartao">
         <ul class="lista-check anda">
-          <li><input type="checkbox" data-k="a1" id="a1"><label for="a1">Você ficou fora alguns dias e o número da semana não caiu.</label></li>
-          <li><input type="checkbox" data-k="a2" id="a2"><label for="a2">A prioridade do mês está escrita e qualquer pessoa do time sabe dizer qual é.</label></li>
-          <li><input type="checkbox" data-k="a3" id="a3"><label for="a3">Os números da semana chegam até você sem você pedir.</label></li>
-          <li><input type="checkbox" data-k="a4" id="a4"><label for="a4">Proposta sai no prazo sem a sua revisão, dentro de um modelo combinado.</label></li>
-          <li><input type="checkbox" data-k="a5" id="a5"><label for="a5">Quando precisa de você, o time chega com a decisão pronta e pede só a sua confirmação.</label></li>
-          <li><input type="checkbox" data-k="a6" id="a6"><label for="a6">Ao refazer a conta, a porcentagem que depende de você caiu.</label></li>
+          <li><input type="checkbox" data-k="a1" id="a1"><label for="a1">Você ficou fora e o número da semana não caiu.</label></li>
+          <li><input type="checkbox" data-k="a2" id="a2"><label for="a2">Todo o time sabe dizer a prioridade do mês.</label></li>
+          <li><input type="checkbox" data-k="a3" id="a3"><label for="a3">Os números chegam sem você pedir.</label></li>
+          <li><input type="checkbox" data-k="a4" id="a4"><label for="a4">Proposta sai no prazo sem a sua revisão.</label></li>
+          <li><input type="checkbox" data-k="a5" id="a5"><label for="a5">O time traz a decisão pronta e só pede confirmação.</label></li>
+          <li><input type="checkbox" data-k="a6" id="a6"><label for="a6">Ao refazer a conta, a porcentagem caiu.</label></li>
         </ul>
       </div>
     </div>
@@ -231,20 +235,12 @@
   <section class="no-print">
     <div class="wrap">
       <div class="banner-fim">
-        <div>
-          <span class="rotulo">Próximo passo</span>
-          <h2>Quer olhar o seu diagnóstico comigo?</h2>
-          <p>Numa conversa a gente vê o que trava o comercial hoje e qual seria a primeira prioridade. Sem apresentação e sem compromisso.</p>
-          <ul class="lista-fim">
-            <li>Você conta como o time trabalha hoje.</li>
-            <li>Eu digo com franqueza onde olharia primeiro.</li>
-            <li>Se não fizer sentido, a gente para por ali.</li>
-          </ul>
+        <div class="bf-texto">
+          <h2>Destrave seu time <em>para vender sem você</em> precisar ficar em cima.</h2>
+          <p>Quer conversar sobre o seu caso? Agende pelo botão. Eu entendo o que te trava hoje e digo como eu resolveria.</p>
         </div>
-        <div>
-          <a class="btn" data-contato href="#">Agendar conversa →</a>
-          <span class="alt">ou me chame por mensagem no LinkedIn</span>
-        </div>
+        <div class="bf-foto"><img class="foto-lucas" src="../assets/img/lucas.jpg" alt="Lucas Pastorelli" width="512" height="762" loading="lazy"></div>
+        <div class="bf-botao"><a class="btn-ouro" data-contato href="#">Agendar conversa →</a></div>
       </div>
     </div>
   </section>
@@ -261,23 +257,22 @@
 (function () {
   const SINAIS = [
     { t: "O lead só avança depois que você responde.",
-      a: "Escreva as 5 respostas que você mais dá aos clientes e deixe o time responder com elas. Você só entra quando o caso fugir da lista." },
+      a: "Escreva as 5 respostas que você mais dá. O time responde com elas; você só entra no caso fora da lista." },
     { t: "A proposta só sai depois que você revisa.",
-      a: "Monte um modelo de proposta com o que o time pode mudar e o que não pode. Você revisa só as propostas acima de um valor que você define." },
+      a: "Crie um modelo com o que pode e o que não pode mudar. Revise só acima de um valor." },
     { t: "O time não fecha sem falar com você.",
-      a: "Escreva até onde o vendedor decide sozinho: prazo, condição de pagamento e desconto. Acima disso, ele traz a decisão pronta e você só confirma." },
+      a: "Escreva até onde o vendedor decide sozinho: prazo, pagamento e desconto. Acima disso, ele traz a decisão pronta." },
     { t: "Quando você viaja, a semana de vendas cai.",
-      a: "Coloque no calendário uma rotina fixa (segunda define, quarta confere, sexta olha o número) com alguém do time conduzindo, não você." },
+      a: "Coloque a rotina de segunda, quarta e sexta no calendário, conduzida por alguém do time." },
     { t: "Só você sabe qual é a prioridade comercial do mês.",
-      a: "Escreva a prioridade do mês numa frase e fale na reunião de segunda. Peça para cada pessoa repetir com as próprias palavras." },
+      a: "Escreva a prioridade numa frase e diga na segunda. Peça para cada um repetir." },
     { t: "Cliente importante só fala com você.",
-      a: "Escolha uma pessoa do time para cada cliente importante. Participe junto das duas próximas conversas e depois saia." },
+      a: "Escolha alguém do time para cada cliente importante. Vá junto em duas conversas e depois saia." },
     { t: "O time te chama por mensagem, a qualquer hora, para decidir coisas pequenas.",
-      a: "Junte as perguntas pequenas da semana e responda todas numa conversa fixa de quarta. O que se repetir vira regra escrita." },
+      a: "Junte as perguntas pequenas e responda todas na quarta. O que se repetir vira regra escrita." },
     { t: "Os números da semana só aparecem quando você pede.",
-      a: "Combine quem traz os números toda sexta, quais são e até que horas. Você para de pedir e passa a receber." }
+      a: "Combine quem traz os números toda sexta e até que horas. Você para de pedir." }
   ];
-  // Ordem de entrega: do mais simples de passar para o mais trabalhoso (índices de SINAIS).
   const ORDEM = [4, 7, 6, 0, 1, 2, 5, 3];
 
   const box = document.getElementById("sinais");
@@ -338,7 +333,7 @@
     const marcados = ORDEM.filter(i => d["s" + i] === "sim");
     const alvo = document.getElementById("passar");
     if (!marcados.length) {
-      alvo.innerHTML = `<div class="vazio-passar">${respondidos ? "Nenhum sinal marcado com sim. Confira os itens do bloco 06 para ter certeza de que o time já anda sozinho." : "Marque os 8 sinais e as ações aparecem aqui, na ordem em que vale passar cada uma para o time."}</div>`;
+      alvo.innerHTML = `<div class="vazio-passar">${respondidos ? "Nenhum sinal marcado. Confira o bloco 06 para ter certeza." : "Marque os 8 sinais e as ações aparecem aqui, em ordem."}</div>`;
     } else {
       const rot = ["Comece por aqui", "Depois", "Em seguida"];
       alvo.innerHTML = marcados.slice(0, 3).map((i, k) => `
@@ -346,7 +341,7 @@
           <div class="quando">${rot[k]}</div>
           <div><div class="de">Sinal ${i + 1}: ${SINAIS[i].t}</div><div class="faz">${SINAIS[i].a}</div></div>
         </div>`).join("") +
-        (marcados.length > 3 ? `<p class="mudo pequeno" style="margin:4px 0 0">Mais ${marcados.length - 3} sinal(is) marcado(s): veja a tabela completa abaixo. Um por vez.</p>` : "");
+        (marcados.length > 3 ? `<p class="mudo pequeno" style="margin:4px 0 0">Mais ${marcados.length - 3} marcado(s): veja a tabela abaixo. Um por vez.</p>` : "");
     }
   }
 
