@@ -251,3 +251,10 @@ h1 { max-width: 20ch; }
 .heroi .sub { max-width: none; }
 .banner-topo .bt-titulo { max-width: none; }
 .heroi .sub { text-wrap: balance; }
+
+/* Foto do banner do topo maior, ocupando toda a altura */
+@media (min-width: 721px) {
+  .banner-topo .wrap { grid-template-columns: 1fr 340px; align-items: stretch; }
+  .banner-topo .bt-foto { height: auto; min-height: 280px; position: relative; }
+  .banner-topo .bt-foto .foto-lucas { position: absolute; inset: 0; height: 100%; object-position: 50% 4%; }
+}
