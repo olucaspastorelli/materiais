@@ -245,3 +245,9 @@ h1 { max-width: 20ch; }
 }
 .meta-linha { max-width: none; }
 @media (max-width: 720px) { .bt-extra { display: none; } }
+
+/* Começo da página na mesma largura do conteúdo */
+.heroi h1 { max-width: none; font-size: clamp(36px, 5.6vw, 60px); }
+.heroi .sub { max-width: none; }
+.banner-topo .bt-titulo { max-width: none; }
+.heroi .sub { text-wrap: balance; }
